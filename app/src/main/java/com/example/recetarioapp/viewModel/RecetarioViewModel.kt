@@ -56,11 +56,13 @@ class RecetarioViewModel: ViewModel () {
     val listaRecetas: StateFlow<List<Receta>> = _listaRecetas.asStateFlow()
 
     //CREATE
-    fun addReceta(receta: Receta) {
+    fun addReceta(receta: Receta): Long {
 
         val nuevoId = (_listaRecetas.value.maxOfOrNull { it.id } ?: 0 ) + 1
 
         _listaRecetas.value += receta.copy(id = nuevoId)
+
+        return nuevoId
 
     }
 

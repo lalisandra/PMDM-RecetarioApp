@@ -90,8 +90,8 @@ fun AppNavHost (
             RecetaFormScreen(
                 modifier = Modifier,
                 onSaveClick = {
-                    viewModel.addReceta(it)
-                    navController.navigate(Rutas.detalleConId(it.id)) {
+                    val id = viewModel.addReceta(it)
+                    navController.navigate(Rutas.detalleConId(id)) {
                         popUpTo(Rutas.NUEVA_RECETA) { inclusive = true}
                     }
                 },
