@@ -75,10 +75,15 @@ fun AppNavHost (
             route = Rutas.DETALLE,
             arguments = listOf(navArgument("recetaId") { type = NavType.LongType })
         ) { arg ->
-            DetalleScreen(
-                modifier = Modifier,
-                receta = listarecetas.find { it.id == arg.arguments?.getLong("recetaId") }!!
-            )
+
+            val receta: Receta? = listarecetas.find { it.id == arg.arguments?.getLong("recetaId") }
+
+            if (receta != null) {
+                DetalleScreen(
+                    modifier = Modifier,
+                    receta = receta
+                )
+            }
         }
 
         composable (Rutas.NUEVA_RECETA){
@@ -86,7 +91,7 @@ fun AppNavHost (
                 modifier = Modifier,
                 onSaveClick = {
                     viewModel.addReceta(it)
-                    navController.popBackStack()
+                    navController.popBackStack(Rutas.detalleConId(it.id), inclusive = false)
                 },
                 onCancelarClick = { navController.popBackStack() },
                 recetaInicial = null
