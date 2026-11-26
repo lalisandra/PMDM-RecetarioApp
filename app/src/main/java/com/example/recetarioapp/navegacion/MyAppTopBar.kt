@@ -10,9 +10,11 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.painterResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.recetarioapp.R
+import com.example.recetarioapp.viewModel.RecetarioViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -25,6 +27,8 @@ fun MyAppTopBar (
 
     val recetaId = navBackStackEntry?.arguments?.getLong("recetaId")
     //Si estoy en una ruta con recetaId en su ruta lo extrae, si no, es null
+
+    val viewModel: RecetarioViewModel = viewModel()
 
     TopAppBar(
         title = {
@@ -52,6 +56,14 @@ fun MyAppTopBar (
             if(currentRoute == Rutas.DETALLE && recetaId != null) {
                 IconButton( onClick = { navController.navigate(Rutas.recetaFormConId(recetaId)) } ) {
                     Icon(painter = painterResource(R.drawable.edit_icon), contentDescription = "edit" )
+                }
+                IconButton(
+                    onClick = {
+                        navController.navigate(Rutas.RECETAS)
+                        viewModel.deleteReceta(recetaId)
+                    }
+                ) {
+                    Icon(painter = painterResource(R.drawable.delete_icon), contentDescription = "delete" )
                 }
             }
         },

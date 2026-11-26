@@ -1,7 +1,10 @@
 package com.example.recetarioapp.navegacion
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -14,6 +17,7 @@ import com.example.recetarioapp.ui.screen.HomeScreen
 import com.example.recetarioapp.ui.screen.PerfilScreen
 import com.example.recetarioapp.ui.screen.RecetaFormScreen
 import com.example.recetarioapp.ui.theme.screen.ListaRecetasScreen
+import com.example.recetarioapp.viewModel.RecetarioViewModel
 
 object Rutas {
     const val HOME = "home"
@@ -34,48 +38,9 @@ fun AppNavHost (
     navController: NavHostController,
     modifier: Modifier
 ){
-    val listarecetas = mutableListOf(
 
-        Receta(
-            id = 1,
-            nombre = "Pasta Carbonara",
-            tiempo = 25,
-            dificultad = Dificultad.MEDIA,
-            descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
-        ),
-
-        Receta(
-            id = 2,
-            nombre = "Ensalada César",
-            tiempo = 15,
-            dificultad = Dificultad.FACIL,
-            descripcion = "Lechuga romana, pollo a la plancha, picatostes y queso parmesano acompañados de la tradicional salsa César."
-        ),
-
-        Receta(
-            id = 3,
-            nombre = "Lasaña de Carne",
-            tiempo = 90,
-            dificultad = Dificultad.DIFICIL,
-            descripcion = "Capas de pasta fresca rellenas de carne picada, salsa de tomate y bechamel, gratinadas con abundante queso."
-        ),
-
-        Receta(
-            id = 4,
-            nombre = "Tortilla de Patatas",
-            tiempo = 40,
-            dificultad = Dificultad.MEDIA,
-            descripcion = "Uno de los platos más representativos de la cocina española, preparado con patatas, huevos y cebolla opcional."
-        ),
-
-        Receta(
-            id = 5,
-            nombre = "Salmón al Horno con Verduras",
-            tiempo = 35,
-            dificultad = Dificultad.FACIL,
-            descripcion = "Lomo de salmón horneado acompañado de calabacín, zanahoria y cebolla, aliñado con aceite de oliva y hierbas aromáticas."
-        )
-    )
+    val viewModel: RecetarioViewModel = viewModel()
+    val listarecetas by viewModel.listaRecetas.collectAsStateWithLifecycle()
 
     NavHost(
         navController = navController,
@@ -120,7 +85,7 @@ fun AppNavHost (
             RecetaFormScreen(
                 modifier = Modifier,
                 onSaveClick = {
-                    listarecetas.add(it)
+                    viewModel.addReceta(it)
                     navController.popBackStack()
                 },
                 onCancelarClick = { navController.popBackStack() },
@@ -135,13 +100,7 @@ fun AppNavHost (
             RecetaFormScreen(
                 modifier = Modifier,
                 onSaveClick = { recetaActualizada ->
-                    val indice = listarecetas.indexOfFirst { it.id == recetaActualizada.id }
-
-                    if (indice != -1) {
-                        listarecetas[indice] = recetaActualizada
-                    }
-                    //esto encuentra la receta en la lista y la sustituye por la nueva versión
-
+                    viewModel.updateReceta(recetaActualizada)
                     navController.popBackStack()
                 },
                 onCancelarClick = { navController.popBackStack() },

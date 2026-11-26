@@ -3,13 +3,12 @@ package com.example.recetarioapp.viewModel
 import androidx.lifecycle.ViewModel
 import com.example.recetarioapp.model.Dificultad
 import com.example.recetarioapp.model.Receta
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
-class RecetarioViewModel: ViewModel (
+class RecetarioViewModel: ViewModel () {
 
-){
     private val _listaRecetas = MutableStateFlow(
         listOf(
             Receta(
@@ -54,48 +53,38 @@ class RecetarioViewModel: ViewModel (
         )
     )
 
-    val listaRecetas: StateFlow<List<Receta>> = _listaRecetas;
+    val listaRecetas: StateFlow<List<Receta>> = _listaRecetas.asStateFlow()
 
     //CREATE
-    fun addReceta(receta: Receta): Boolean {
-        val indice = _listaRecetas.value.indexOfFirst { it.id == receta.id }
+    fun addReceta(receta: Receta) {
 
-        if (indice == -1) {
-            _listaRecetas.value = _listaRecetas.value + receta
-            return true
-        }
-        return false
+        receta.id = _listaRecetas.value.last().id + 1
+        _listaRecetas.value = _listaRecetas.value + receta
+
     }
 
     //READ
-    fun getAllRecetas(): Flow<List<Receta>> {
-        return _listaRecetas
-    }
 
     fun getRecetaId(recetaId: Long): Receta? {
         return _listaRecetas.value.find { it.id == recetaId }
     }
 
     //UPDATE
-    fun updateReceta(receta: Receta): Boolean {
+    fun updateReceta(receta: Receta) {
         val indice = _listaRecetas.value.indexOfFirst { it.id == receta.id }
 
         if (indice != -1) {
             _listaRecetas.value = _listaRecetas.value.map { if (it.id == receta.id) receta else it }
-            return true
         }
-        return false
     }
 
     //DELETE
-    fun deleteReceta(receta: Receta): Boolean {
-        val indice = _listaRecetas.value.indexOfFirst { it.id == receta.id }
+    fun deleteReceta(recetaId: Long) {
+        val indice = _listaRecetas.value.indexOfFirst { it.id == recetaId }
 
         if (indice != -1) {
-            _listaRecetas.value = _listaRecetas.value.filter { it.id != receta.id }
-            return true
+            _listaRecetas.value = _listaRecetas.value.filter { it.id != recetaId }
         }
-        return false
     }
 
 

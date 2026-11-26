@@ -8,11 +8,13 @@ object Dificultad {
 
 data class Receta (
 
-    val id: Long,
+    var id: Long,
     val nombre: String,
     val tiempo: Int,            //tiempo en minutos
     val dificultad: String,
 
     val descripcion: String
+
+
 
 )
