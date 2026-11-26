@@ -91,7 +91,9 @@ fun AppNavHost (
                 modifier = Modifier,
                 onSaveClick = {
                     viewModel.addReceta(it)
-                    navController.popBackStack(Rutas.detalleConId(it.id), inclusive = false)
+                    navController.navigate(Rutas.detalleConId(it.id)) {
+                        popUpTo(Rutas.NUEVA_RECETA) { inclusive = true}
+                    }
                 },
                 onCancelarClick = { navController.popBackStack() },
                 recetaInicial = null
@@ -102,15 +104,20 @@ fun AppNavHost (
             route = Rutas.EDITAR_RECETA,
             arguments = listOf(navArgument("recetaId") { type = NavType.LongType })
         ){ arg ->
-            RecetaFormScreen(
-                modifier = Modifier,
-                onSaveClick = { recetaActualizada ->
-                    viewModel.updateReceta(recetaActualizada)
-                    navController.popBackStack()
-                },
-                onCancelarClick = { navController.popBackStack() },
-                recetaInicial = listarecetas.find { it.id == arg.arguments?.getLong("recetaId") }!!
-            )
+
+            val receta: Receta? = listarecetas.find { it.id == arg.arguments?.getLong("recetaId") }
+
+            if (receta != null) {
+                RecetaFormScreen(
+                    modifier = Modifier,
+                    onSaveClick = { recetaActualizada ->
+                        viewModel.updateReceta(recetaActualizada)
+                        navController.popBackStack()
+                    },
+                    onCancelarClick = { navController.popBackStack() },
+                    recetaInicial = receta
+                )
+            }
         }
     }
 }

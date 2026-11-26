@@ -14,7 +14,6 @@ import com.example.recetarioapp.navegacion.AppNavHost
 import com.example.recetarioapp.navegacion.MyAppBottomBar
 import com.example.recetarioapp.navegacion.MyAppTopBar
 import com.example.recetarioapp.ui.theme.RecetarioAppTheme
-import com.example.recetarioapp.viewModel.RecetarioViewModel
 
 class MainActivity : ComponentActivity() {
 

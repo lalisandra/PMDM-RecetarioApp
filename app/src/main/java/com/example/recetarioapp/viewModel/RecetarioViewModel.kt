@@ -58,8 +58,9 @@ class RecetarioViewModel: ViewModel () {
     //CREATE
     fun addReceta(receta: Receta) {
 
-        receta.id = _listaRecetas.value.last().id + 1
-        _listaRecetas.value = _listaRecetas.value + receta
+        val nuevoId = (_listaRecetas.value.maxOfOrNull { it.id } ?: 0 ) + 1
+
+        _listaRecetas.value += receta.copy(id = nuevoId)
 
     }
 

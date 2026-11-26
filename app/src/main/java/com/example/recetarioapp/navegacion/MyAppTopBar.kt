@@ -59,7 +59,9 @@ fun MyAppTopBar (
                 }
                 IconButton(
                     onClick = {
-                        navController.popBackStack(Rutas.RECETAS, inclusive = false)
+                        if (!navController.popBackStack(Rutas.RECETAS, inclusive = false)) {
+                            navController.navigate(Rutas.RECETAS)
+                        }
                         viewModel.deleteReceta(recetaId)
                     }
                 ) {
