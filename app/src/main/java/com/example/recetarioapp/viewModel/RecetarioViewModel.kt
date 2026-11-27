@@ -1,94 +1,88 @@
 package com.example.recetarioapp.viewModel
 
-import androidx.lifecycle.ViewModel
-import com.example.recetarioapp.model.Dificultad
-import com.example.recetarioapp.model.Receta
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.recetarioapp.model.Entities.Dificultad
+import com.example.recetarioapp.model.Entities.Receta
+import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-class RecetarioViewModel: ViewModel () {
+class RecetarioViewModel (application: Application): AndroidViewModel(application) {
 
-    private val _listaRecetas = MutableStateFlow(
-        listOf(
-            Receta(
-                id = 1,
-                nombre = "Pasta Carbonara",
-                tiempo = 25,
-                dificultad = Dificultad.MEDIA,
-                descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
-            ),
+    val dao = getDatabase(application).recetaDao()
 
-            Receta(
-                id = 2,
-                nombre = "Ensalada César",
-                tiempo = 15,
-                dificultad = Dificultad.FACIL,
-                descripcion = "Lechuga romana, pollo a la plancha, picatostes y queso parmesano acompañados de la tradicional salsa César."
-            ),
-
-            Receta(
-                id = 3,
-                nombre = "Lasaña de Carne",
-                tiempo = 90,
-                dificultad = Dificultad.DIFICIL,
-                descripcion = "Capas de pasta fresca rellenas de carne picada, salsa de tomate y bechamel, gratinadas con abundante queso."
-            ),
-
-            Receta(
-                id = 4,
-                nombre = "Tortilla de Patatas",
-                tiempo = 40,
-                dificultad = Dificultad.MEDIA,
-                descripcion = "Uno de los platos más representativos de la cocina española, preparado con patatas, huevos y cebolla opcional."
-            ),
-
-            Receta(
-                id = 5,
-                nombre = "Salmón al Horno con Verduras",
-                tiempo = 35,
-                dificultad = Dificultad.FACIL,
-                descripcion = "Lomo de salmón horneado acompañado de calabacín, zanahoria y cebolla, aliñado con aceite de oliva y hierbas aromáticas."
-            )
-        )
+    val listaRecetas = dao.getAll().stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = emptyList()
     )
 
-    val listaRecetas: StateFlow<List<Receta>> = _listaRecetas.asStateFlow()
+    //Comprobar la Database y si está vacia cargarla.
+    init {
+        if (dao.contarRecetas() == 0)
+            dao.cargarDatabase(listOf(
+                    Receta(
+                        id = 1,
+                        nombre = "Pasta Carbonara",
+                        tiempo = 25,
+                        dificultad = Dificultad.MEDIA,
+                        descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
+                    ),
 
-    //CREATE
-    fun addReceta(receta: Receta): Long {
+                    Receta(
+                        id = 2,
+                        nombre = "Ensalada César",
+                        tiempo = 15,
+                        dificultad = Dificultad.FACIL,
+                        descripcion = "Lechuga romana, pollo a la plancha, picatostes y queso parmesano acompañados de la tradicional salsa César."
+                    ),
 
-        val nuevoId = (_listaRecetas.value.maxOfOrNull { it.id } ?: 0 ) + 1
+                    Receta(
+                        id = 3,
+                        nombre = "Lasaña de Carne",
+                        tiempo = 90,
+                        dificultad = Dificultad.DIFICIL,
+                        descripcion = "Capas de pasta fresca rellenas de carne picada, salsa de tomate y bechamel, gratinadas con abundante queso."
+                    ),
 
-        _listaRecetas.value += receta.copy(id = nuevoId)
+                    Receta(
+                        id = 4,
+                        nombre = "Tortilla de Patatas",
+                        tiempo = 40,
+                        dificultad = Dificultad.MEDIA,
+                        descripcion = "Uno de los platos más representativos de la cocina española, preparado con patatas, huevos y cebolla opcional."
+                    ),
 
-        return nuevoId
+                    Receta(
+                        id = 5,
+                        nombre = "Salmón al Horno con Verduras",
+                        tiempo = 35,
+                        dificultad = Dificultad.FACIL,
+                        descripcion = "Lomo de salmón horneado acompañado de calabacín, zanahoria y cebolla, aliñado con aceite de oliva y hierbas aromáticas."
+                    )
+                ))
+    }
 
+    //CREAR
+    fun crearReceta(receta: Receta, onGuardada: (Long) -> Unit) {
+        viewModelScope.launch { onGuardada(dao.insert(receta)) }
     }
 
     //READ
-
-    fun getRecetaId(recetaId: Long): Receta? {
-        return _listaRecetas.value.find { it.id == recetaId }
-    }
+    fun getRecetaId(recetaId: Long): Flow<Receta?> = dao.getById(recetaId)
 
     //UPDATE
-    fun updateReceta(receta: Receta) {
-        val indice = _listaRecetas.value.indexOfFirst { it.id == receta.id }
-
-        if (indice != -1) {
-            _listaRecetas.value = _listaRecetas.value.map { if (it.id == receta.id) receta else it }
-        }
+    fun guardarReceta(receta: Receta) {
+        viewModelScope.launch { dao.upsert(receta) }
     }
 
     //DELETE
     fun deleteReceta(recetaId: Long) {
-        val indice = _listaRecetas.value.indexOfFirst { it.id == recetaId }
-
-        if (indice != -1) {
-            _listaRecetas.value = _listaRecetas.value.filter { it.id != recetaId }
-        }
+        viewModelScope.launch { dao.deleteById(recetaId) }
     }
-
 
 }

@@ -21,8 +21,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.recetarioapp.R
-import com.example.recetarioapp.model.Dificultad
-import com.example.recetarioapp.model.Receta
+import com.example.recetarioapp.model.Entities.Dificultad
+import com.example.recetarioapp.model.Entities.Receta
 
 @Composable
 fun RecetaCard (
