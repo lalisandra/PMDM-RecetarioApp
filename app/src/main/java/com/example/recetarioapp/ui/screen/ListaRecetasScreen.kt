@@ -15,8 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-import com.example.recetarioapp.model.Entities.Dificultad
-import com.example.recetarioapp.model.Entities.Receta
+import com.example.recetarioapp.model.entities.Dificultad
+import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.ui.components.RecetaCard
 
 

@@ -12,14 +12,12 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.example.recetarioapp.model.Entities.Receta
 import com.example.recetarioapp.ui.screen.DetalleScreen
 import com.example.recetarioapp.ui.screen.HomeScreen
 import com.example.recetarioapp.ui.screen.PerfilScreen
 import com.example.recetarioapp.ui.screen.RecetaFormScreen
 import com.example.recetarioapp.ui.theme.screen.ListaRecetasScreen
 import com.example.recetarioapp.viewModel.RecetarioViewModel
-import kotlinx.coroutines.flow.StateFlow
 
 object Rutas {
     const val HOME = "home"
@@ -88,7 +86,7 @@ fun AppNavHost (
                     modifier = Modifier,
                     receta = it
                 )
-            } ?: Text("Receta no encontrada")
+            }
         }
 
         composable (Rutas.NUEVA_RECETA){
@@ -129,7 +127,7 @@ fun AppNavHost (
                     onCancelarClick = { navController.popBackStack() },
                     recetaInicial = it
                 )
-            } ?: Text("Receta no encontrada")
+            }
         }
     }
 }

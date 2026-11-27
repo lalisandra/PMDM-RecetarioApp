@@ -1,11 +1,11 @@
-package com.example.recetarioapp.model.DAOs
+package com.example.recetarioapp.model.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Upsert
-import com.example.recetarioapp.model.Entities.Receta
+import com.example.recetarioapp.model.entities.Receta
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -31,9 +31,9 @@ interface RecetaDao {
 
     //Precarga de la BBDD
     @Query("SELECT COUNT(*) FROM receta")
-    fun contarRecetas(): Int
+    suspend fun contarRecetas(): Int
 
     @Insert
-    fun cargarDatabase(lista: List<Receta>)
+    suspend fun cargarDatabase(lista: List<Receta>)
 
 }

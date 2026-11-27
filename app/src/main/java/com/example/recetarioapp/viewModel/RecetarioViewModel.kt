@@ -3,8 +3,8 @@ package com.example.recetarioapp.viewModel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.recetarioapp.model.Entities.Dificultad
-import com.example.recetarioapp.model.Entities.Receta
+import com.example.recetarioapp.model.entities.Dificultad
+import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 class RecetarioViewModel (application: Application): AndroidViewModel(application) {
 
-    val dao = getDatabase(application).recetaDao()
+    private val dao = getDatabase(application).recetaDao()
 
     val listaRecetas = dao.getAll().stateIn(
         scope = viewModelScope,
@@ -23,48 +23,52 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
 
     //Comprobar la Database y si está vacia cargarla.
     init {
-        if (dao.contarRecetas() == 0)
-            dao.cargarDatabase(listOf(
-                    Receta(
-                        id = 1,
-                        nombre = "Pasta Carbonara",
-                        tiempo = 25,
-                        dificultad = Dificultad.MEDIA,
-                        descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
-                    ),
+        viewModelScope.launch {
+            if (dao.contarRecetas() == 0)
+                dao.cargarDatabase(
+                    listOf(
+                        Receta(
+                            id = 0,
+                            nombre = "Pasta Carbonara",
+                            tiempo = 25,
+                            dificultad = Dificultad.MEDIA,
+                            descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
+                        ),
 
-                    Receta(
-                        id = 2,
-                        nombre = "Ensalada César",
-                        tiempo = 15,
-                        dificultad = Dificultad.FACIL,
-                        descripcion = "Lechuga romana, pollo a la plancha, picatostes y queso parmesano acompañados de la tradicional salsa César."
-                    ),
+                        Receta(
+                            id = 0,
+                            nombre = "Ensalada César",
+                            tiempo = 15,
+                            dificultad = Dificultad.FACIL,
+                            descripcion = "Lechuga romana, pollo a la plancha, picatostes y queso parmesano acompañados de la tradicional salsa César."
+                        ),
 
-                    Receta(
-                        id = 3,
-                        nombre = "Lasaña de Carne",
-                        tiempo = 90,
-                        dificultad = Dificultad.DIFICIL,
-                        descripcion = "Capas de pasta fresca rellenas de carne picada, salsa de tomate y bechamel, gratinadas con abundante queso."
-                    ),
+                        Receta(
+                            id = 0,
+                            nombre = "Lasaña de Carne",
+                            tiempo = 90,
+                            dificultad = Dificultad.DIFICIL,
+                            descripcion = "Capas de pasta fresca rellenas de carne picada, salsa de tomate y bechamel, gratinadas con abundante queso."
+                        ),
 
-                    Receta(
-                        id = 4,
-                        nombre = "Tortilla de Patatas",
-                        tiempo = 40,
-                        dificultad = Dificultad.MEDIA,
-                        descripcion = "Uno de los platos más representativos de la cocina española, preparado con patatas, huevos y cebolla opcional."
-                    ),
+                        Receta(
+                            id = 0,
+                            nombre = "Tortilla de Patatas",
+                            tiempo = 40,
+                            dificultad = Dificultad.MEDIA,
+                            descripcion = "Uno de los platos más representativos de la cocina española, preparado con patatas, huevos y cebolla opcional."
+                        ),
 
-                    Receta(
-                        id = 5,
-                        nombre = "Salmón al Horno con Verduras",
-                        tiempo = 35,
-                        dificultad = Dificultad.FACIL,
-                        descripcion = "Lomo de salmón horneado acompañado de calabacín, zanahoria y cebolla, aliñado con aceite de oliva y hierbas aromáticas."
+                        Receta(
+                            id = 0,
+                            nombre = "Salmón al Horno con Verduras",
+                            tiempo = 35,
+                            dificultad = Dificultad.FACIL,
+                            descripcion = "Lomo de salmón horneado acompañado de calabacín, zanahoria y cebolla, aliñado con aceite de oliva y hierbas aromáticas."
+                        )
                     )
-                ))
+                )
+        }
     }
 
     //CREAR

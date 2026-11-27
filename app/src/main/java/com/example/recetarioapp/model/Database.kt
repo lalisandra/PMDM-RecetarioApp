@@ -4,8 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.example.recetarioapp.model.DAOs.RecetaDao
-import com.example.recetarioapp.model.Entities.Receta
+import com.example.recetarioapp.model.dao.RecetaDao
+import com.example.recetarioapp.model.entities.Receta
 
 @Database(
     //Declaramos las tablas de la BBDD

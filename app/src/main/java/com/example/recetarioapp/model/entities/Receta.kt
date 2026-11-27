@@ -1,4 +1,4 @@
-package com.example.recetarioapp.model.Entities
+package com.example.recetarioapp.model.entities
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
@@ -14,7 +14,7 @@ object Dificultad {
 data class Receta (
 
     @PrimaryKey(autoGenerate = true)
-    val id: Long,
+    val id: Long = 0,
     val nombre: String,
     @ColumnInfo(name = "tiempo_min")
     val tiempo: Int,
