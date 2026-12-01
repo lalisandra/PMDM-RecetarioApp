@@ -4,21 +4,25 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.recetarioapp.model.dao.InfoNutricionalDao
 import com.example.recetarioapp.model.dao.RecetaDao
+import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
 
 @Database(
     //Declaramos las tablas de la BBDD
     entities = [
-        Receta:: class
+        Receta:: class,
+        InfoNutricional::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class RecetarioDatabase: RoomDatabase() {
 
     //Decalaramos los Daos
     abstract fun recetaDao(): RecetaDao
+    abstract fun infoRecetaDao(): InfoNutricionalDao
 
     companion object {
         @Volatile

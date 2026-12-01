@@ -40,6 +40,7 @@ fun AppNavHost (
 ){
 
     val viewModel: RecetarioViewModel = viewModel()
+
     val listarecetas by viewModel.listaRecetas.collectAsStateWithLifecycle()
 
     NavHost(
