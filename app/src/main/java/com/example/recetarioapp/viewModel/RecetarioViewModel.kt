@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
+import com.example.recetarioapp.model.relations.RecetaConInfo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -13,9 +14,9 @@ import kotlinx.coroutines.launch
 
 class RecetarioViewModel (application: Application): AndroidViewModel(application) {
 
-    private val dao = getDatabase(application).recetaDao()
+    private val recetaDao = getDatabase(application).recetaDao()
 
-    val listaRecetas = dao.getAll().stateIn(
+    val listaRecetas = recetaDao.getAll().stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = emptyList()
@@ -24,8 +25,8 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
     //Comprobar la Database y si está vacia cargarla.
     init {
         viewModelScope.launch {
-            if (dao.contarRecetas() == 0)
-                dao.cargarDatabase(
+            if (recetaDao.contarRecetas() == 0)
+                recetaDao.cargarDatabase(
                     listOf(
                         Receta(
                             id = 0,
@@ -73,20 +74,21 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
 
     //CREAR
     fun crearReceta(receta: Receta, onGuardada: (Long) -> Unit) {
-        viewModelScope.launch { onGuardada(dao.insert(receta)) }
+        viewModelScope.launch { onGuardada(recetaDao.insert(receta)) }
     }
 
     //READ
-    fun getRecetaId(recetaId: Long): Flow<Receta?> = dao.getById(recetaId)
+    fun getRecetaId(recetaId: Long): Flow<Receta?> = recetaDao.getById(recetaId)
+    fun getRecetaInfoId(recetaId: Long): Flow<RecetaConInfo?> = recetaDao.getRecetaInfo(recetaId)
 
     //UPDATE
     fun guardarReceta(receta: Receta) {
-        viewModelScope.launch { dao.upsert(receta) }
+        viewModelScope.launch { recetaDao.upsert(receta) }
     }
 
     //DELETE
     fun deleteReceta(recetaId: Long) {
-        viewModelScope.launch { dao.deleteById(recetaId) }
+        viewModelScope.launch { recetaDao.deleteById(recetaId) }
     }
 
 }

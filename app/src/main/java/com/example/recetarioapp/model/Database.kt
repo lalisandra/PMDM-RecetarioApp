@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.example.recetarioapp.model.dao.InfoNutricionalDao
 import com.example.recetarioapp.model.dao.RecetaDao
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
@@ -22,7 +21,6 @@ abstract class RecetarioDatabase: RoomDatabase() {
 
     //Decalaramos los Daos
     abstract fun recetaDao(): RecetaDao
-    abstract fun infoRecetaDao(): InfoNutricionalDao
 
     companion object {
         @Volatile

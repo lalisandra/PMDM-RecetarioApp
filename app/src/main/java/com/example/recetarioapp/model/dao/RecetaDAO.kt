@@ -4,8 +4,11 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Upsert
+import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
+import com.example.recetarioapp.model.relations.RecetaConInfo
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -29,7 +32,18 @@ interface RecetaDao {
     @Query("DELETE FROM receta WHERE id = :id")
     suspend fun deleteById(id: Long)
 
-    //Precarga de la BBDD
+    // Receta con Info ===============================
+    @Transaction
+    @Query("SELECT * FROM receta WHERE id = :id")
+    fun getRecetaInfo(id: Long): Flow<RecetaConInfo?>
+
+    @Upsert
+    suspend fun upsert(info: InfoNutricional)
+
+    @Delete
+    suspend fun delete (info: InfoNutricional)
+
+    //Precarga de la BBDD ===============================
     @Query("SELECT COUNT(*) FROM receta")
     suspend fun contarRecetas(): Int
 

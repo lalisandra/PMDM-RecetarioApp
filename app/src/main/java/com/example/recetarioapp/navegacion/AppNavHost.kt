@@ -79,13 +79,13 @@ fun AppNavHost (
 
             val recetaId = requireNotNull(arg.arguments?.getLong("recetaId")) {"Falta la id de la receta"}
 
-            val recetaFlow = remember(recetaId) { viewModel.getRecetaId(recetaId) }
+            val recetaFlow = remember(recetaId) { viewModel.getRecetaInfoId(recetaId) }
             val receta by recetaFlow.collectAsStateWithLifecycle(initialValue = null)
 
             receta?.let {
                 DetalleScreen(
                     modifier = Modifier,
-                    receta = it
+                    recetaInfo = it
                 )
             }
         }
