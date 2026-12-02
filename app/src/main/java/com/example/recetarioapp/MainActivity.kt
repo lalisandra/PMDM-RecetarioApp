@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
+import com.example.compose.RecetarioAppTheme
 import com.example.recetarioapp.navegacion.AppNavHost
 import com.example.recetarioapp.navegacion.MyAppBottomBar
 import com.example.recetarioapp.navegacion.MyAppTopBar
-import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
 
             val navController = rememberNavController()
 
-            RecetarioAppTheme {
+            RecetarioAppTheme{
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     topBar = { MyAppTopBar(navController = navController) },

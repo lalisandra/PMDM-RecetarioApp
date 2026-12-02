@@ -1,13 +1,21 @@
 package com.example.recetarioapp.ui.screen
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
+import androidx.compose.material3.CardColors
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -22,9 +30,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.compose.RecetarioAppTheme
+import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
+import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.validacion.RecetaFormValidator
 
@@ -32,7 +45,8 @@ import com.example.recetarioapp.validacion.RecetaFormValidator
 fun RecetaFormScreen(
     modifier: Modifier,
     recetaInicial: Receta?,
-    onSaveClick: (Receta) -> Unit,
+    infoInicial: InfoNutricional?,
+    onSaveClick: (Receta, InfoNutricional?) -> Unit,
     onCancelarClick: () -> Unit
 ){
     val dificultadOptions = listOf(
@@ -41,6 +55,8 @@ fun RecetaFormScreen(
         Dificultad.DIFICIL
     )
 
+    //Si la receta no es nula (estamos editando una receta) cargamos las variables con sus datos
+    //si lo es (nueva receta) los inicializamos "vacios"
     var nombre by remember {
         mutableStateOf(recetaInicial?.nombre ?: "")
     }
@@ -56,12 +72,16 @@ fun RecetaFormScreen(
     var descripcion by remember  {
         mutableStateOf(recetaInicial?.descripcion ?: "")
     }
-    //Si la receta no es nula (estamos editando una receta) cargamos las variables con sus datos
-    //si lo es (nueva receta) los inicializamos "vacios"
 
+    //Lo mismo con InfoReceta
+    var calorias by remember { mutableStateOf(infoInicial?.calorias?.let { "$it kcal" } ?: "-") }
+    var proteinas by remember { mutableStateOf(infoInicial?.proteinas?.let { "${it}g" } ?: "-") }
+    var hidratos by remember { mutableStateOf(infoInicial?.hidratos?.let { "${it}g" } ?: "-") }
+    var grasas by remember { mutableStateOf(infoInicial?.grasas?.let { "${it}g" } ?: "-") }
+
+    //Variables de validación
     var errorNombre by remember { mutableStateOf<String?>(null) }
     var errorTiempo by remember { mutableStateOf<String?>(null) }
-    //Variables de validación
 
     Column(
         modifier = modifier
@@ -76,7 +96,6 @@ fun RecetaFormScreen(
             label = { Text("Nombre") },
             isError = errorNombre != null,
             supportingText = { errorNombre?.let { Text(text = it, color = MaterialTheme.colorScheme.error) } }
-
         )
 
         OutlinedTextField(
@@ -87,10 +106,12 @@ fun RecetaFormScreen(
             label = { Text("Tiempo (min)") },
             isError = errorTiempo != null,
             supportingText = { errorTiempo?.let { Text(text = it, color = MaterialTheme.colorScheme.error) }}
-
         )
 
-        Text("Dificultad")
+        Text(
+            text = "Dificultad",
+            style = MaterialTheme.typography.labelSmall
+        )
 
         SingleChoiceSegmentedButtonRow(
             modifier = Modifier
@@ -118,6 +139,37 @@ fun RecetaFormScreen(
             label = { Text("Descripción") }
 
         )
+
+        SeccionFormItem(
+            icono = R.drawable.fire,
+            titulo = "Información nutricional",
+            onClick = { },
+        ) {
+            if (infoInicial == null) {
+                Text(
+                    text = "Sin información nutricional",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+            else {
+                Column {
+                    Text(text = calorias, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = "$proteinas P · $hidratos H · $grasas G",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        SeccionFormItem(
+            icono = R.drawable.lists_icon,
+            titulo = "Pasos",
+            onClick = { }
+        ) {
+            Text(text = "5 Pasos", style = MaterialTheme.typography.bodyMedium)
+        }
 
         Row(
             modifier = Modifier
@@ -148,7 +200,8 @@ fun RecetaFormScreen(
                                 tiempo = tiempo.toInt(),
                                 dificultad = dificultadOptions[dificultadIndex],
                                 descripcion = descripcion
-                            )
+                            ),
+                            null
                         )
                     }
                 }
@@ -161,15 +214,68 @@ fun RecetaFormScreen(
     }
 }
 
+@Composable
+fun SeccionFormItem(
+    modifier: Modifier = Modifier,
+    icono: Int,
+    titulo: String,
+    onClick: () -> Unit,
+    contenido: @Composable () -> Unit
+) {
+    OutlinedCard(
+        modifier = modifier,
+        onClick = onClick,
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ListItem(
+                modifier = Modifier.weight(1f),
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                leadingContent = {
+                    Image(
+                        modifier = Modifier.size(56.dp),
+                        painter = painterResource(icono),
+                        contentDescription = null
+                    )
+                },
+                headlineContent = {
+                    Text(text = titulo, style = MaterialTheme.typography.titleMedium)
+                },
+                supportingContent = contenido
+            )
+            Image(
+                modifier = Modifier
+                    .padding(end = 16.dp)
+                    .size(24.dp),
+                painter = painterResource(R.drawable.arrow_forward),
+                contentDescription = "Editar $titulo"
+            )
+        }
+    }
+}
+
 
 @Preview(showBackground = true)
 @Composable
 fun RecetaFormScreenPreview(){
-
-    RecetaFormScreen(
-        modifier = Modifier.fillMaxSize(),
-        onSaveClick = { },
-        onCancelarClick = { },
-        recetaInicial = null
-    )
+    RecetarioAppTheme {
+        RecetaFormScreen(
+            modifier = Modifier.fillMaxSize(),
+            onSaveClick = { _, _ -> },
+            onCancelarClick = { },
+            recetaInicial = null,
+            infoInicial = InfoNutricional(
+                recetaId = 0,
+                calorias = 367.0,
+                grasas = 46.0,
+                hidratos = 150.0,
+                proteinas = 98.0
+            )
+        )
+    }
 }

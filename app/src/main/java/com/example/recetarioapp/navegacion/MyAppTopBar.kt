@@ -42,8 +42,7 @@ fun MyAppTopBar (
                     Rutas.NUEVA_RECETA -> "Nueva Receta"
                     Rutas.EDITAR_RECETA -> "Editar Receta"
                     else -> ""
-                },
-                style = MaterialTheme.typography.headlineLarge
+                }
             )
         },
         navigationIcon = {

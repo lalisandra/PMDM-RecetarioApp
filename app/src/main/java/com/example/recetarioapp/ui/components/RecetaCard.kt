@@ -44,7 +44,7 @@ fun RecetaCard (
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Image(
-                modifier = Modifier.size(64.dp),
+                modifier = Modifier.size(52.dp),
                 painter = painterResource(R.drawable.image_mockup),
                 contentDescription = "Imagen Receta"
             )
@@ -52,9 +52,9 @@ fun RecetaCard (
             Column() {
                 Text(
                     text = receta.nombre,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleMedium,
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -65,9 +65,13 @@ fun RecetaCard (
                         contentDescription = "Tiempo"
                     )
 
-                    Text(text = ": ${receta.tiempo}", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = ": ${receta.tiempo}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
 
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
 
                     Image(
                         modifier = Modifier.size(24.dp),
@@ -75,7 +79,11 @@ fun RecetaCard (
                         contentDescription = "Dificultad"
                     )
 
-                    Text(text = ": ${receta.dificultad}", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = ": ${receta.dificultad}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }

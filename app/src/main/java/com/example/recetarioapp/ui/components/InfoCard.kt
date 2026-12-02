@@ -64,7 +64,7 @@ fun InfoRecetaCard(
                 ) {
                     Image(
                         modifier = Modifier
-                            .height(40.dp)
+                            .height(32.dp)
                             .aspectRatio(1f),
                         painter = painterResource(R.drawable.fire),
                         contentDescription = "Icono calorias"
@@ -73,7 +73,7 @@ fun InfoRecetaCard(
                     Text(
                         modifier = Modifier,
                         text = "${info.calorias} Kcal",
-                        style = MaterialTheme.typography.displaySmall
+                        style = MaterialTheme.typography.headlineSmall
                     )
                 }
 
@@ -90,19 +90,19 @@ fun InfoRecetaCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     MacroChip(
-                        modifier = modifier.weight(1/3f),
+                        modifier = Modifier.weight(1f),
                         imagen = R.drawable.proteina,
                         macro = "Proteinas",
                         cant = info.proteinas
                     )
                     MacroChip(
-                        modifier = modifier.weight(1/3f),
+                        modifier = Modifier.weight(1f),
                         imagen = R.drawable.hidratos,
                         macro = "Hidratos",
                         cant = info.hidratos
                     )
                     MacroChip(
-                        modifier = modifier.weight(1/3f),
+                        modifier = Modifier.weight(1f),
                         imagen = R.drawable.grasas,
                         macro = "Grasas",
                         cant = info.grasas
@@ -119,7 +119,7 @@ fun MacroChip (
     modifier: Modifier,
     imagen: Int,
     macro: String,
-    cant: Long?
+    cant: Double?
 ){
     Row(
         modifier = modifier
@@ -127,7 +127,7 @@ fun MacroChip (
     ) {
         Image(
             modifier = Modifier
-                .height(40.dp)
+                .height(24.dp)
                 .aspectRatio(1f),
             painter = painterResource(imagen),
             contentDescription = macro
@@ -142,11 +142,12 @@ fun MacroChip (
             val texto = cant?.let { "$it g" } ?: "—"
             Text(
                 text = texto,
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.titleMedium
             )
             Text(
                 text = macro,
-                style = MaterialTheme.typography.bodySmall
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -159,10 +160,10 @@ fun InfoRecetaCardPreview() {
         modifier = Modifier,
         info = InfoNutricional (
             recetaId = 0,
-            calorias = 367,
-            grasas = 46,
-            hidratos = null,
-            proteinas = 98
+            calorias = 367.0,
+            grasas = 46.0,
+            hidratos = 150.0,
+            proteinas = 98.0
         )
     )
 }

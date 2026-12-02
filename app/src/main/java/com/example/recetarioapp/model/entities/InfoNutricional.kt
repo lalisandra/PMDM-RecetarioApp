@@ -19,9 +19,9 @@ data class InfoNutricional(
 
     @PrimaryKey(autoGenerate = false)
     val recetaId: Long,
-    val calorias: Long?,
-    val proteinas: Long?,
-    val grasas: Long?,
-    val hidratos: Long?,
+    val calorias: Double?,
+    val proteinas: Double?,
+    val grasas: Double?,
+    val hidratos: Double?,
 
 )

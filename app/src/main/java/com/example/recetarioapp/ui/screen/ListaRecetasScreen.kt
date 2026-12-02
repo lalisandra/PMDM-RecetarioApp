@@ -68,13 +68,9 @@ fun RecetasList(
                 ) {
                     Text(
                         modifier = Modifier
-                            .padding(8.dp)
-                            .padding(
-                                top = 12.dp,
-                                bottom = 12.dp,
-                            ),
+                            .padding(8.dp),
                         text = "Nueva Receta",
-                        style = MaterialTheme.typography.headlineLarge
+                        style = MaterialTheme.typography.titleMedium
                     )
                 }
             }

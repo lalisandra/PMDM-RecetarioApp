@@ -73,9 +73,10 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
     }
 
     //CREAR
-    fun crearReceta(receta: Receta, onGuardada: (Long) -> Unit) {
+    fun crearReceta(receta: RecetaConInfo, onGuardada: (Long) -> Unit) {
         viewModelScope.launch { onGuardada(recetaDao.insert(receta)) }
     }
+
 
     //READ
     fun getRecetaId(recetaId: Long): Flow<Receta?> = recetaDao.getById(recetaId)

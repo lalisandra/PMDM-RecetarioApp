@@ -93,9 +93,9 @@ fun AppNavHost (
         composable (Rutas.NUEVA_RECETA){
             RecetaFormScreen(
                 modifier = Modifier,
-                onSaveClick = {
+                onSaveClick = { receta, info ->
                     viewModel.crearReceta(
-                        receta = it,
+                        receta = receta,
                         onGuardada = {
                             navController.navigate(Rutas.detalleConId(it)) {
                                 popUpTo(Rutas.NUEVA_RECETA) { inclusive = true}
@@ -104,7 +104,8 @@ fun AppNavHost (
                     )
                 },
                 onCancelarClick = { navController.popBackStack() },
-                recetaInicial = null
+                recetaInicial = null,
+                infoInicial = null
             )
         }
 
@@ -115,7 +116,7 @@ fun AppNavHost (
 
             val recetaId = requireNotNull(arg.arguments?.getLong("recetaId")) {"Falta la id de la receta"}
 
-            val recetaFlow = remember(recetaId) { viewModel.getRecetaId(recetaId) }
+            val recetaFlow = remember(recetaId) { viewModel.getRecetaInfoId(recetaId) }
             val receta by recetaFlow.collectAsStateWithLifecycle(initialValue = null)
 
             receta?.let {
@@ -126,7 +127,8 @@ fun AppNavHost (
                         navController.popBackStack()
                     },
                     onCancelarClick = { navController.popBackStack() },
-                    recetaInicial = it
+                    recetaInicial = it.receta,
+                    infoInicial = it.infoNutricional
                 )
             }
         }

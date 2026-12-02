@@ -126,6 +126,13 @@ fun DetalleScreen(
 
 }
 
+@Composable
+fun InfoRecetaForm (
+
+){
+
+}
+
 @Preview
 @Composable
 fun DetalleScreenPreview(){
@@ -142,10 +149,10 @@ fun DetalleScreenPreview(){
                 ),
                 infoNutricional = InfoNutricional (
                     recetaId = 0,
-                    calorias = 367,
-                    grasas = 46,
+                    calorias = 367.0,
+                    grasas = 46.0,
                     hidratos = null,
-                    proteinas = 98
+                    proteinas = 98.0
                 )
             )
     )

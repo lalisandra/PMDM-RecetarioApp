@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.compose.RecetarioAppTheme
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta
@@ -68,12 +69,12 @@ fun FavScroll (
             verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier.size(24.dp),
                 painter = painterResource(R.drawable.favorite_icon),
                 colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
                 contentDescription = "Fav Icon")
             Spacer(Modifier.width(8.dp))
-            Text( text = "Mis recetas favoritas:", style = MaterialTheme.typography.titleLarge)
+            Text( text = "Mis recetas favoritas", style = MaterialTheme.typography.titleMedium)
         }
         HorizontalDivider()
 
@@ -137,6 +138,7 @@ fun RecetaHomeCard(
             Text(
                 modifier = Modifier.height(48.dp),
                 text = receta.nombre,
+                style = MaterialTheme.typography.titleSmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center
@@ -154,9 +156,11 @@ fun HomeScreenPreview (){
         Receta( id = 0, nombre = "Receta III", tiempo = 25, dificultad = Dificultad.DIFICIL, descripcion = " " )
     )
 
-    HomeScreen(
-        modifier = Modifier,
-        recetas = recetas,
-        onFavRecetaClick = { }
-    )
+    RecetarioAppTheme {
+        HomeScreen(
+            modifier = Modifier,
+            recetas = recetas,
+            onFavRecetaClick = { }
+        )
+    }
 }

@@ -67,7 +67,7 @@ fun PerfilScreen (
                     modifier = Modifier
                         .weight(0.2f),
                     text = "Naruto Uzumaki",
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.headlineSmall,
                 )
             }
 
