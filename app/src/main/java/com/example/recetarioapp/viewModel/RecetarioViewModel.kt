@@ -3,9 +3,12 @@ package com.example.recetarioapp.viewModel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.room.Transaction
+import androidx.room.withTransaction
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
+import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.relations.RecetaConInfo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,7 +17,9 @@ import kotlinx.coroutines.launch
 
 class RecetarioViewModel (application: Application): AndroidViewModel(application) {
 
-    private val recetaDao = getDatabase(application).recetaDao()
+    private val database = getDatabase(application)
+    private val recetaDao = database.recetaDao()
+    private val infoDao = database.infoNutricionalDao()
 
     val listaRecetas = recetaDao.getAll().stateIn(
         scope = viewModelScope,
@@ -72,24 +77,41 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
         }
     }
 
-    //CREAR
-    fun crearReceta(receta: RecetaConInfo, onGuardada: (Long) -> Unit) {
-        viewModelScope.launch { onGuardada(recetaDao.insert(receta)) }
+    fun guardarRecetaConInfo(receta: Receta, info: InfoNutricional?, onGuardada: (Long) -> Unit) {
+        viewModelScope.launch {
+            val recetaId = database.withTransaction { //Esto hace que todas las operaciones sean en bloque, si una falla a mitad se deshace lo anterior, devuelve el valor id
+
+                val id = if (receta.id == 0L) {
+                    recetaDao.insert(receta)
+                } else {
+                    recetaDao.update(receta)
+                    receta.id
+                }
+
+                if (info == null) {
+                    infoDao.deleteByRecetaId(id)
+                }
+                else {
+                    infoDao.upsert(info.copy(recetaId = id))
+                }
+
+                id
+
+            }
+            onGuardada(recetaId)
+        }
     }
 
-
-    //READ
     fun getRecetaId(recetaId: Long): Flow<Receta?> = recetaDao.getById(recetaId)
-    fun getRecetaInfoId(recetaId: Long): Flow<RecetaConInfo?> = recetaDao.getRecetaInfo(recetaId)
+    fun getRecetaConInfoById(recetaId: Long): Flow<RecetaConInfo?> = recetaDao.getRecetaInfo(recetaId)
 
-    //UPDATE
     fun guardarReceta(receta: Receta) {
         viewModelScope.launch { recetaDao.upsert(receta) }
     }
 
-    //DELETE
     fun deleteReceta(recetaId: Long) {
         viewModelScope.launch { recetaDao.deleteById(recetaId) }
     }
+
 
 }

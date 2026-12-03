@@ -5,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Update
 import androidx.room.Upsert
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
@@ -26,6 +27,9 @@ interface RecetaDao {
     @Upsert
     suspend fun upsert(receta: Receta)
 
+    @Update
+    suspend fun update(receta: Receta)
+
     @Delete
     suspend fun delete(receta: Receta)
 
@@ -36,12 +40,6 @@ interface RecetaDao {
     @Transaction
     @Query("SELECT * FROM receta WHERE id = :id")
     fun getRecetaInfo(id: Long): Flow<RecetaConInfo?>
-
-    @Upsert
-    suspend fun upsert(info: InfoNutricional)
-
-    @Delete
-    suspend fun delete (info: InfoNutricional)
 
     //Precarga de la BBDD ===============================
     @Query("SELECT COUNT(*) FROM receta")

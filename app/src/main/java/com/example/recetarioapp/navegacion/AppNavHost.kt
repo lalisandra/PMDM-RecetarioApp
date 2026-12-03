@@ -79,7 +79,7 @@ fun AppNavHost (
 
             val recetaId = requireNotNull(arg.arguments?.getLong("recetaId")) {"Falta la id de la receta"}
 
-            val recetaFlow = remember(recetaId) { viewModel.getRecetaInfoId(recetaId) }
+            val recetaFlow = remember(recetaId) { viewModel.getRecetaConInfoById(recetaId) }
             val receta by recetaFlow.collectAsStateWithLifecycle(initialValue = null)
 
             receta?.let {
@@ -94,8 +94,9 @@ fun AppNavHost (
             RecetaFormScreen(
                 modifier = Modifier,
                 onSaveClick = { receta, info ->
-                    viewModel.crearReceta(
+                    viewModel.guardarRecetaConInfo(
                         receta = receta,
+                        info = info,
                         onGuardada = {
                             navController.navigate(Rutas.detalleConId(it)) {
                                 popUpTo(Rutas.NUEVA_RECETA) { inclusive = true}
@@ -116,15 +117,18 @@ fun AppNavHost (
 
             val recetaId = requireNotNull(arg.arguments?.getLong("recetaId")) {"Falta la id de la receta"}
 
-            val recetaFlow = remember(recetaId) { viewModel.getRecetaInfoId(recetaId) }
+            val recetaFlow = remember(recetaId) { viewModel.getRecetaConInfoById(recetaId) }
             val receta by recetaFlow.collectAsStateWithLifecycle(initialValue = null)
 
             receta?.let {
                 RecetaFormScreen(
                     modifier = Modifier,
-                    onSaveClick = { recetaActualizada ->
-                        viewModel.guardarReceta(recetaActualizada)
-                        navController.popBackStack()
+                    onSaveClick = { recetaActualizada, info ->
+                        viewModel.guardarRecetaConInfo(
+                            receta = recetaActualizada,
+                            info = info,
+                            onGuardada = { navController.popBackStack() }
+                        )
                     },
                     onCancelarClick = { navController.popBackStack() },
                     recetaInicial = it.receta,
