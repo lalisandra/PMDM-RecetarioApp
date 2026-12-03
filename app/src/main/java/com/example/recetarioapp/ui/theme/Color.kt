@@ -39,7 +39,7 @@ val surfaceContainerHighestLight = Color(0xFFF1DFDA)
 
 val primaryLightMediumContrast = Color(0xFF5D2514)
 val onPrimaryLightMediumContrast = Color(0xFFFFFFFF)
-val primaryContainerLightMediumContrast = Color(0xFFA15A45)
+val primaryContainerLightMediumContrast = Color(0xFFCB8777)
 val onPrimaryContainerLightMediumContrast = Color(0xFFFFFFFF)
 val secondaryLightMediumContrast = Color(0xFF4B2F28)
 val onSecondaryLightMediumContrast = Color(0xFFFFFFFF)

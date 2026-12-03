@@ -27,7 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.compose.RecetarioAppTheme
+import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta

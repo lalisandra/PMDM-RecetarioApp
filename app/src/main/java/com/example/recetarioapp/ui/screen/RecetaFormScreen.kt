@@ -36,6 +36,7 @@ import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
+import com.example.recetarioapp.ui.components.InfoNutricionalForm
 import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 import com.example.recetarioapp.validacion.RecetaFormValidator
 
@@ -71,11 +72,10 @@ fun RecetaFormScreen(
         mutableStateOf(recetaInicial?.descripcion ?: "")
     }
 
-    //Lo mismo con InfoReceta
-    var calorias by remember { mutableStateOf(infoInicial?.calorias?.let { "$it kcal" } ?: "-") }
-    var proteinas by remember { mutableStateOf(infoInicial?.proteinas?.let { "${it}g" } ?: "-") }
-    var hidratos by remember { mutableStateOf(infoInicial?.hidratos?.let { "${it}g" } ?: "-") }
-    var grasas by remember { mutableStateOf(infoInicial?.grasas?.let { "${it}g" } ?: "-") }
+    var infoNutricional by remember { mutableStateOf(infoInicial) }
+
+    //Formulario InfoNutricional
+    var mostrarEditorInfo by remember { mutableStateOf(false) }
 
     //Variables de validación
     var errorNombre by remember { mutableStateOf<String?>(null) }
@@ -141,9 +141,9 @@ fun RecetaFormScreen(
         SeccionFormItem(
             icono = R.drawable.fire,
             titulo = "Información nutricional",
-            onClick = { },
+            onClick = { mostrarEditorInfo = true },
         ) {
-            if (infoInicial == null) {
+            if (infoNutricional == null) {
                 Text(
                     text = "Sin información nutricional",
                     style = MaterialTheme.typography.bodyMedium
@@ -151,9 +151,14 @@ fun RecetaFormScreen(
             }
             else {
                 Column {
-                    Text(text = calorias, style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        text = "$proteinas P · $hidratos H · $grasas G",
+                        text = infoNutricional?.calorias?.let { "$it kcal" } ?: "-",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = "${infoNutricional?.proteinas?.let { "${it}g" } ?: "-"} P · " +
+                                "${infoNutricional?.hidratos?.let { "${it}g" } ?: "-"} H · " +
+                                "${infoNutricional?.grasas?.let { "${it}g" } ?: "-"} G",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -167,6 +172,18 @@ fun RecetaFormScreen(
             onClick = { }
         ) {
             Text(text = "5 Pasos", style = MaterialTheme.typography.bodyMedium)
+        }
+
+        if (mostrarEditorInfo) {
+            InfoNutricionalForm(
+                infoInicial = infoNutricional,
+                recetaId = recetaInicial?.id ?: 0L,
+                onAceptar = {
+                    infoNutricional = it
+                    mostrarEditorInfo = false
+                },
+                onCancelar = { mostrarEditorInfo = false}
+            )
         }
 
         Row(
@@ -199,7 +216,7 @@ fun RecetaFormScreen(
                                 dificultad = dificultadOptions[dificultadIndex],
                                 descripcion = descripcion
                             ),
-                            infoInicial
+                            infoNutricional
                         )
                     }
                 }
