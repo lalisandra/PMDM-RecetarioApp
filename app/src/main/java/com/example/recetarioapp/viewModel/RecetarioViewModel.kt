@@ -34,8 +34,9 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
         viewModelScope.launch {
             if (recetaDao.contarRecetas() == 0) {
                 database.withTransaction {
-                    DatosPrecarga.recetas.forEach { (receta, pasos) ->
+                    DatosPrecarga.recetas.forEach { (receta, info, pasos) ->
                         val id = recetaDao.insert(receta)
+                        info?.let { infoDao.upsert(it.copy(recetaId = id)) }
                         pasosDao.insertAll(
                             pasos.mapIndexed { index, texto ->
                                 PasoReceta(recetaId = id, orden = index, texto = texto)
