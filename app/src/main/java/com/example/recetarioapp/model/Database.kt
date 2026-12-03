@@ -18,7 +18,7 @@ import com.example.recetarioapp.model.entities.Receta
         InfoNutricional::class,
         PasoReceta::class
     ],
-    version = 6,
+    version = 1,
     exportSchema = false
 )
 abstract class RecetarioDatabase: RoomDatabase() {

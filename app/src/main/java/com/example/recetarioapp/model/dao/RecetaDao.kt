@@ -44,7 +44,4 @@ interface RecetaDao {
     @Query("SELECT COUNT(*) FROM receta")
     suspend fun contarRecetas(): Int
 
-    @Insert
-    suspend fun cargarDatabase(lista: List<Receta>)
-
 }
