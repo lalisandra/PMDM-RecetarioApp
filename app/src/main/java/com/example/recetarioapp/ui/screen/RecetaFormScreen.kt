@@ -201,7 +201,7 @@ fun RecetaFormScreen(
                                 dificultad = dificultadOptions[dificultadIndex],
                                 descripcion = descripcion
                             ),
-                            null
+                            infoInicial
                         )
                     }
                 }

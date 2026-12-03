@@ -7,7 +7,6 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import androidx.room.Upsert
-import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.relations.RecetaConInfo
 import kotlinx.coroutines.flow.Flow

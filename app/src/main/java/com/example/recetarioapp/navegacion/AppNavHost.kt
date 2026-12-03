@@ -1,6 +1,5 @@
 package com.example.recetarioapp.navegacion
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -16,7 +15,7 @@ import com.example.recetarioapp.ui.screen.DetalleScreen
 import com.example.recetarioapp.ui.screen.HomeScreen
 import com.example.recetarioapp.ui.screen.PerfilScreen
 import com.example.recetarioapp.ui.screen.RecetaFormScreen
-import com.example.recetarioapp.ui.theme.screen.ListaRecetasScreen
+import com.example.recetarioapp.ui.screen.ListaRecetasScreen
 import com.example.recetarioapp.viewModel.RecetarioViewModel
 
 object Rutas {

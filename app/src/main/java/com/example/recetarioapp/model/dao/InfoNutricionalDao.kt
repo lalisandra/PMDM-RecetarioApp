@@ -6,7 +6,7 @@ import androidx.room.Upsert
 import com.example.recetarioapp.model.entities.InfoNutricional
 
 @Dao
-interface InfoNutrucionalDAO {
+interface InfoNutricionalDao {
 
     @Upsert
     suspend fun upsert(info: InfoNutricional) : Long
