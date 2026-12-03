@@ -23,4 +23,8 @@ data class RecetaCompleta (
     )
     val pasos: List<PasoReceta>
 
-)
+) {
+    // Propiedad calculada: no es un dato guardado, se calcula cada vez que se lee
+    val pasosOrdenados: List<PasoReceta>
+        get() = pasos.sortedBy { it.orden }
+}

@@ -56,8 +56,7 @@ fun PasosRecetaCard(
                 )
                 Text(
                     text = "Preparación",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                    style = MaterialTheme.typography.headlineSmall
                 )
             }
 

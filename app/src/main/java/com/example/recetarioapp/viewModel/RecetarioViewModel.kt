@@ -112,9 +112,7 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
             onGuardada(recetaId)
         }
     }
-
-    fun getRecetaId(recetaId: Long): Flow<Receta?> = recetaDao.getById(recetaId)
-    fun getRecetaConInfoById(recetaId: Long): Flow<RecetaCompleta?> = recetaDao.getRecetaInfo(recetaId)
+    fun getRecetaCompletaById(recetaId: Long): Flow<RecetaCompleta?> = recetaDao.getRecetaCompleta(recetaId)
 
     fun deleteReceta(recetaId: Long) {
         viewModelScope.launch { recetaDao.deleteById(recetaId) }

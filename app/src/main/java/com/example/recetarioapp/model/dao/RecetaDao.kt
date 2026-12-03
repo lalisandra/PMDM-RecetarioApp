@@ -35,10 +35,10 @@ interface RecetaDao {
     @Query("DELETE FROM receta WHERE id = :id")
     suspend fun deleteById(id: Long)
 
-    // Receta con Info ===============================
+    // Receta Completa ===============================
     @Transaction
     @Query("SELECT * FROM receta WHERE id = :id")
-    fun getRecetaInfo(id: Long): Flow<RecetaCompleta?>
+    fun getRecetaCompleta(id: Long): Flow<RecetaCompleta?>
 
     //Precarga de la BBDD ===============================
     @Query("SELECT COUNT(*) FROM receta")

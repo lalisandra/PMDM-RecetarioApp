@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,7 +43,7 @@ fun DetalleScreen(
     ) {
         val receta = recetaCompleta.receta
         val info = recetaCompleta.infoNutricional
-        val pasos = recetaCompleta.pasos
+        val pasos = recetaCompleta.pasosOrdenados
 
         Surface(
             modifier = Modifier

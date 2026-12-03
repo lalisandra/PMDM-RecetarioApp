@@ -78,7 +78,7 @@ fun AppNavHost (
 
             val recetaId = requireNotNull(arg.arguments?.getLong("recetaId")) {"Falta la id de la receta"}
 
-            val recetaFlow = remember(recetaId) { viewModel.getRecetaConInfoById(recetaId) }
+            val recetaFlow = remember(recetaId) { viewModel.getRecetaCompletaById(recetaId) }
             val receta by recetaFlow.collectAsStateWithLifecycle(initialValue = null)
 
             receta?.let {
@@ -118,7 +118,7 @@ fun AppNavHost (
 
             val recetaId = requireNotNull(arg.arguments?.getLong("recetaId")) {"Falta la id de la receta"}
 
-            val recetaFlow = remember(recetaId) { viewModel.getRecetaConInfoById(recetaId) }
+            val recetaFlow = remember(recetaId) { viewModel.getRecetaCompletaById(recetaId) }
             val receta by recetaFlow.collectAsStateWithLifecycle(initialValue = null)
 
             receta?.let {
@@ -135,7 +135,7 @@ fun AppNavHost (
                     onCancelarClick = { navController.popBackStack() },
                     recetaInicial = it.receta,
                     infoInicial = it.infoNutricional,
-                    pasosIniciales = it.pasos.map { paso -> paso.texto }
+                    pasosIniciales = it.pasosOrdenados.map { paso -> paso.texto }
                 )
             }
         }

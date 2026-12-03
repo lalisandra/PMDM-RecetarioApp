@@ -177,8 +177,12 @@ fun RecetaFormScreen(
             titulo = "Pasos",
             onClick = { mostrarEditorPasos = true }
         ) {
-            val nPasos = if(pasosReceta.size > 0 ) { "${pasosReceta.size} pasos." } else {"Sin pasos."}
-            Text(text = "$nPasos", style = MaterialTheme.typography.bodyMedium)
+            val resumen = when (pasosReceta.size) {
+                0 -> "Sin pasos"
+                1 -> "1 paso"
+                else -> "${pasosReceta.size} pasos"
+            }
+            Text(text = resumen, style = MaterialTheme.typography.bodyMedium)
         }
 
         if (mostrarEditorInfo) {
