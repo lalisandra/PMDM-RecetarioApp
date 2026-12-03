@@ -1,9 +1,9 @@
-package com.example.compose
+package com.example.recetarioapp.ui.theme
 import androidx.compose.ui.graphics.Color
 
 val primaryLight = Color(0xFF8F4B38)
 val onPrimaryLight = Color(0xFFFFFFFF)
-val primaryContainerLight = Color(0xFFFF9C7F)
+val primaryContainerLight = Color(0xFFFDBBAA)
 val onPrimaryContainerLight = Color(0xFF723523)
 val secondaryLight = Color(0xFF77574E)
 val onSecondaryLight = Color(0xFFFFFFFF)

@@ -1,4 +1,4 @@
-package com.example.recetarioapp.ui.theme.screen
+package com.example.recetarioapp.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,11 +14,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.compose.RecetarioAppTheme
-
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.ui.components.RecetaCard
+import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 
 
 @Composable

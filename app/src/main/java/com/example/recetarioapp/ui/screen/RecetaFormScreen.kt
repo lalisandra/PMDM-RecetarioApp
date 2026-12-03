@@ -1,7 +1,6 @@
 package com.example.recetarioapp.ui.screen
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
-import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -34,11 +32,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.compose.RecetarioAppTheme
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
+import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 import com.example.recetarioapp.validacion.RecetaFormValidator
 
 @Composable
@@ -201,7 +199,7 @@ fun RecetaFormScreen(
                                 dificultad = dificultadOptions[dificultadIndex],
                                 descripcion = descripcion
                             ),
-                            null
+                            infoInicial
                         )
                     }
                 }

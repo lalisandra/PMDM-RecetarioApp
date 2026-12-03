@@ -30,6 +30,7 @@ import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.relations.RecetaConInfo
 import com.example.recetarioapp.ui.components.InfoRecetaCard
+import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 
 @Composable
 fun DetalleScreen(
@@ -135,24 +136,26 @@ fun DetalleScreen(
 @Preview
 @Composable
 fun DetalleScreenPreview(){
-    DetalleScreen(
-        modifier = Modifier,
-        recetaInfo =
-            RecetaConInfo(
-                receta = Receta(
-                    id = 1,
-                    nombre = "Pasta Carbonara",
-                    tiempo = 25,
-                    dificultad = Dificultad.MEDIA,
-                    descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
-                ),
-                infoNutricional = InfoNutricional (
-                    recetaId = 0,
-                    calorias = 367.0,
-                    grasas = 46.0,
-                    hidratos = null,
-                    proteinas = 98.0
+    RecetarioAppTheme{
+        DetalleScreen(
+            modifier = Modifier,
+            recetaInfo =
+                RecetaConInfo(
+                    receta = Receta(
+                        id = 1,
+                        nombre = "Pasta Carbonara",
+                        tiempo = 25,
+                        dificultad = Dificultad.MEDIA,
+                        descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
+                    ),
+                    infoNutricional = InfoNutricional(
+                        recetaId = 0,
+                        calorias = 367.0,
+                        grasas = 46.0,
+                        hidratos = null,
+                        proteinas = 98.0
+                    )
                 )
-            )
-    )
+        )
+    }
 }
