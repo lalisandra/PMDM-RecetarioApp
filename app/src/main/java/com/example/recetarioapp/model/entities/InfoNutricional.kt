@@ -22,6 +22,6 @@ data class InfoNutricional(
     val calorias: Double?,
     val proteinas: Double?,
     val grasas: Double?,
-    val hidratos: Double?,
+    val hidratos: Double?
 
 )

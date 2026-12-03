@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.ui.components.submenus.aTexto
+import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 
 @Composable
 fun InfoRecetaCard(
@@ -157,14 +158,16 @@ fun MacroChip (
 @Preview(showBackground = true)
 @Composable
 fun InfoRecetaCardPreview() {
-    InfoRecetaCard(
-        modifier = Modifier,
-        info = InfoNutricional (
-            recetaId = 0,
-            calorias = 367.0,
-            grasas = 46.0,
-            hidratos = 150.0,
-            proteinas = 98.0
+    RecetarioAppTheme{
+        InfoRecetaCard(
+            modifier = Modifier,
+            info = InfoNutricional(
+                recetaId = 0,
+                calorias = 367.0,
+                grasas = 46.0,
+                hidratos = 150.0,
+                proteinas = 98.0
+            )
         )
-    )
+    }
 }

@@ -8,7 +8,7 @@ import androidx.room.Transaction
 import androidx.room.Update
 import androidx.room.Upsert
 import com.example.recetarioapp.model.entities.Receta
-import com.example.recetarioapp.model.relations.RecetaConInfo
+import com.example.recetarioapp.model.relations.RecetaCompleta
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -38,7 +38,7 @@ interface RecetaDao {
     // Receta con Info ===============================
     @Transaction
     @Query("SELECT * FROM receta WHERE id = :id")
-    fun getRecetaInfo(id: Long): Flow<RecetaConInfo?>
+    fun getRecetaInfo(id: Long): Flow<RecetaCompleta?>
 
     //Precarga de la BBDD ===============================
     @Query("SELECT COUNT(*) FROM receta")

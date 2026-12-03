@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -26,21 +27,24 @@ import androidx.compose.ui.unit.dp
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.InfoNutricional
+import com.example.recetarioapp.model.entities.PasoReceta
 import com.example.recetarioapp.model.entities.Receta
-import com.example.recetarioapp.model.relations.RecetaConInfo
+import com.example.recetarioapp.model.relations.RecetaCompleta
 import com.example.recetarioapp.ui.components.InfoRecetaCard
+import com.example.recetarioapp.ui.components.PasosRecetaCard
 import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 
 @Composable
 fun DetalleScreen(
     modifier: Modifier,
-    recetaInfo: RecetaConInfo
+    recetaCompleta: RecetaCompleta
 ){
     Column(
         modifier = modifier,
     ) {
-        val receta = recetaInfo.receta
-        val info = recetaInfo.infoNutricional
+        val receta = recetaCompleta.receta
+        val info = recetaCompleta.infoNutricional
+        val pasos = recetaCompleta.pasos
 
         Surface(
             modifier = Modifier
@@ -115,13 +119,17 @@ fun DetalleScreen(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                Text(
+                    text = receta.descripcion,
+                    style = MaterialTheme.typography.bodyLarge
+                )
                 InfoRecetaCard(
                     modifier = Modifier,
                     info = info
                 )
-                Text(
-                    text = receta.descripcion,
-                    style = MaterialTheme.typography.bodyLarge
+                PasosRecetaCard(
+                    modifier = Modifier,
+                    pasos = pasos.map { it.texto }
                 )
             }
 
@@ -138,8 +146,8 @@ fun DetalleScreenPreview(){
     RecetarioAppTheme{
         DetalleScreen(
             modifier = Modifier,
-            recetaInfo =
-                RecetaConInfo(
+            recetaCompleta =
+                RecetaCompleta(
                     receta = Receta(
                         id = 1,
                         nombre = "Pasta Carbonara",
@@ -148,11 +156,17 @@ fun DetalleScreenPreview(){
                         descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
                     ),
                     infoNutricional = InfoNutricional(
-                        recetaId = 0,
+                        recetaId = 1,
                         calorias = 367.0,
                         grasas = 46.0,
-                        hidratos = null,
+                        hidratos = 8.5,
                         proteinas = 98.0
+                    ),
+                    pasos = listOf(
+                        PasoReceta(recetaId = 1, orden = 1, texto = "Cocer la pasta en abundante agua con sal."),
+                        PasoReceta(recetaId = 1, orden = 2, texto = "Dorar la panceta en una sartén sin aceite."),
+                        PasoReceta(recetaId = 1, orden = 3, texto = "Batir los huevos con el parmesano y la pimienta."),
+                        PasoReceta(recetaId = 1, orden = 4, texto = "Mezclar todo fuera del fuego para que la salsa quede cremosa.")
                     )
                 )
         )

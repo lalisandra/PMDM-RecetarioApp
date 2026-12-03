@@ -84,7 +84,7 @@ fun AppNavHost (
             receta?.let {
                 DetalleScreen(
                     modifier = Modifier,
-                    recetaInfo = it
+                    recetaCompleta = it
                 )
             }
         }
@@ -92,10 +92,11 @@ fun AppNavHost (
         composable (Rutas.NUEVA_RECETA){
             RecetaFormScreen(
                 modifier = Modifier,
-                onSaveClick = { receta, info ->
+                onSaveClick = { receta, info, pasos ->
                     viewModel.guardarRecetaConInfo(
                         receta = receta,
                         info = info,
+                        pasos = pasos,
                         onGuardada = {
                             navController.navigate(Rutas.detalleConId(it)) {
                                 popUpTo(Rutas.NUEVA_RECETA) { inclusive = true}
@@ -105,7 +106,8 @@ fun AppNavHost (
                 },
                 onCancelarClick = { navController.popBackStack() },
                 recetaInicial = null,
-                infoInicial = null
+                infoInicial = null,
+                pasosIniciales = emptyList()
             )
         }
 
@@ -122,16 +124,18 @@ fun AppNavHost (
             receta?.let {
                 RecetaFormScreen(
                     modifier = Modifier,
-                    onSaveClick = { recetaActualizada, info ->
+                    onSaveClick = { recetaActualizada, info, pasos ->
                         viewModel.guardarRecetaConInfo(
                             receta = recetaActualizada,
                             info = info,
+                            pasos = pasos,
                             onGuardada = { navController.popBackStack() }
                         )
                     },
                     onCancelarClick = { navController.popBackStack() },
                     recetaInicial = it.receta,
-                    infoInicial = it.infoNutricional
+                    infoInicial = it.infoNutricional,
+                    pasosIniciales = it.pasos.map { paso -> paso.texto }
                 )
             }
         }

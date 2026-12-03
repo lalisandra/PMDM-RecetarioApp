@@ -37,6 +37,7 @@ import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.ui.components.submenus.InfoNutricionalForm
+import com.example.recetarioapp.ui.components.submenus.PasosRecetaForm
 import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 import com.example.recetarioapp.validacion.RecetaFormValidator
 
@@ -45,7 +46,8 @@ fun RecetaFormScreen(
     modifier: Modifier,
     recetaInicial: Receta?,
     infoInicial: InfoNutricional?,
-    onSaveClick: (Receta, InfoNutricional?) -> Unit,
+    pasosIniciales: List<String>,
+    onSaveClick: (Receta, InfoNutricional?, List<String>) -> Unit,
     onCancelarClick: () -> Unit
 ){
     val dificultadOptions = listOf(
@@ -73,9 +75,11 @@ fun RecetaFormScreen(
     }
 
     var infoNutricional by remember { mutableStateOf(infoInicial) }
+    var pasosReceta by remember { mutableStateOf(pasosIniciales) }
 
     //Formulario InfoNutricional
     var mostrarEditorInfo by remember { mutableStateOf(false) }
+    var mostrarEditorPasos by remember { mutableStateOf(false) }
 
     //Variables de validación
     var errorNombre by remember { mutableStateOf<String?>(null) }
@@ -171,9 +175,10 @@ fun RecetaFormScreen(
         SeccionFormItem(
             icono = R.drawable.lists_icon,
             titulo = "Pasos",
-            onClick = { }
+            onClick = { mostrarEditorPasos = true }
         ) {
-            Text(text = "5 Pasos", style = MaterialTheme.typography.bodyMedium)
+            val nPasos = if(pasosReceta.size > 0 ) { "${pasosReceta.size} pasos." } else {"Sin pasos."}
+            Text(text = "$nPasos", style = MaterialTheme.typography.bodyMedium)
         }
 
         if (mostrarEditorInfo) {
@@ -185,6 +190,17 @@ fun RecetaFormScreen(
                     mostrarEditorInfo = false
                 },
                 onCancelar = { mostrarEditorInfo = false}
+            )
+        }
+
+        if (mostrarEditorPasos) {
+            PasosRecetaForm(
+                pasosIniciales = pasosReceta,
+                onAceptar = {
+                    pasosReceta = it
+                    mostrarEditorPasos = false
+                },
+                onCancelar = { mostrarEditorPasos = false}
             )
         }
 
@@ -218,7 +234,8 @@ fun RecetaFormScreen(
                                 dificultad = dificultadOptions[dificultadIndex],
                                 descripcion = descripcion
                             ),
-                            infoNutricional
+                            infoNutricional,
+                            pasosReceta
                         )
                     }
                 }
@@ -284,10 +301,10 @@ fun SeccionFormItem(
 @Preview(showBackground = true)
 @Composable
 fun RecetaFormScreenPreview(){
-    RecetarioAppTheme {
+    RecetarioAppTheme{
         RecetaFormScreen(
             modifier = Modifier.fillMaxSize(),
-            onSaveClick = { _, _ -> },
+            onSaveClick = { _, _, _ -> },
             onCancelarClick = { },
             recetaInicial = null,
             infoInicial = InfoNutricional(
@@ -296,6 +313,12 @@ fun RecetaFormScreenPreview(){
                 grasas = 46.0,
                 hidratos = 150.0,
                 proteinas = 98.0
+            ),
+            pasosIniciales = listOf(
+                "Paso 1",
+                "Paso 2",
+                "Paso 3",
+                "Paso 4"
             )
         )
     }

@@ -8,7 +8,8 @@ import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
 import com.example.recetarioapp.model.entities.InfoNutricional
-import com.example.recetarioapp.model.relations.RecetaConInfo
+import com.example.recetarioapp.model.entities.PasoReceta
+import com.example.recetarioapp.model.relations.RecetaCompleta
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -19,6 +20,7 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
     private val database = getDatabase(application)
     private val recetaDao = database.recetaDao()
     private val infoDao = database.infoNutricionalDao()
+    private val pasosDao = database.pasoRecetaDao()
 
     val listaRecetas = recetaDao.getAll().stateIn(
         scope = viewModelScope,
@@ -76,7 +78,7 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
         }
     }
 
-    fun guardarRecetaConInfo(receta: Receta, info: InfoNutricional?, onGuardada: (Long) -> Unit) {
+    fun guardarRecetaConInfo(receta: Receta, info: InfoNutricional?, pasos: List<String>, onGuardada: (Long) -> Unit) {
         viewModelScope.launch {
             val recetaId = database.withTransaction { //Esto hace que todas las operaciones sean en bloque, si una falla a mitad se deshace lo anterior, devuelve el valor id
 
@@ -94,15 +96,25 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
                     infoDao.upsert(info.copy(recetaId = id))
                 }
 
-                id
+                pasosDao.deleteByRecetaId(id)
+                pasosDao.insertAll(
+                    pasos.mapIndexed { index, texto ->
+                        PasoReceta(
+                            recetaId =  id,
+                            orden = index,
+                            texto = texto
+                        )
+                    }
+                )
 
+                id
             }
             onGuardada(recetaId)
         }
     }
 
     fun getRecetaId(recetaId: Long): Flow<Receta?> = recetaDao.getById(recetaId)
-    fun getRecetaConInfoById(recetaId: Long): Flow<RecetaConInfo?> = recetaDao.getRecetaInfo(recetaId)
+    fun getRecetaConInfoById(recetaId: Long): Flow<RecetaCompleta?> = recetaDao.getRecetaInfo(recetaId)
 
     fun deleteReceta(recetaId: Long) {
         viewModelScope.launch { recetaDao.deleteById(recetaId) }

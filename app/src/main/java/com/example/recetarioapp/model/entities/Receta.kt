@@ -4,12 +4,6 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-object Dificultad {
-    const val FACIL = "Fácil"
-    const val MEDIA = "Media"
-    const val DIFICIL = "Difícil"
-}
-
 @Entity(tableName = "receta")
 data class Receta (
 
@@ -22,3 +16,9 @@ data class Receta (
     val descripcion: String
 
 )
+
+object Dificultad {
+    const val FACIL = "Fácil"
+    const val MEDIA = "Media"
+    const val DIFICIL = "Difícil"
+}

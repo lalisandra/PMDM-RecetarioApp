@@ -3,9 +3,10 @@ package com.example.recetarioapp.model.relations
 import androidx.room.Embedded
 import androidx.room.Relation
 import com.example.recetarioapp.model.entities.InfoNutricional
+import com.example.recetarioapp.model.entities.PasoReceta
 import com.example.recetarioapp.model.entities.Receta
 
-data class RecetaConInfo (
+data class RecetaCompleta (
 
     @Embedded
     val receta: Receta,
@@ -14,6 +15,12 @@ data class RecetaConInfo (
         parentColumn = "id",
         entityColumn = "recetaId"
     )
-    val infoNutricional: InfoNutricional?
+    val infoNutricional: InfoNutricional?,
+
+    @Relation(
+        parentColumn = "id",
+        entityColumn = "recetaId"
+    )
+    val pasos: List<PasoReceta>
 
 )
