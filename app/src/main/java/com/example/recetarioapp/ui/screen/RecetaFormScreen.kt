@@ -36,7 +36,7 @@ import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Receta
-import com.example.recetarioapp.ui.components.InfoNutricionalForm
+import com.example.recetarioapp.ui.components.submenus.InfoNutricionalForm
 import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 import com.example.recetarioapp.validacion.RecetaFormValidator
 
@@ -143,7 +143,9 @@ fun RecetaFormScreen(
             titulo = "Información nutricional",
             onClick = { mostrarEditorInfo = true },
         ) {
-            if (infoNutricional == null) {
+            val info = infoNutricional // Esto es para evadir el SmartCast de infoNutricional (no asegura que no es null despues del if)
+
+            if (info == null) {
                 Text(
                     text = "Sin información nutricional",
                     style = MaterialTheme.typography.bodyMedium
@@ -152,13 +154,13 @@ fun RecetaFormScreen(
             else {
                 Column {
                     Text(
-                        text = infoNutricional?.calorias?.let { "$it kcal" } ?: "-",
+                        text = info.calorias?.let { "$it kcal" } ?: "-",
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
-                        text = "${infoNutricional?.proteinas?.let { "${it}g" } ?: "-"} P · " +
-                                "${infoNutricional?.hidratos?.let { "${it}g" } ?: "-"} H · " +
-                                "${infoNutricional?.grasas?.let { "${it}g" } ?: "-"} G",
+                        text = "${info.proteinas?.let { "${it}g" } ?: "-"} P · " +
+                                "${info.hidratos?.let { "${it}g" } ?: "-"} H · " +
+                                "${info.grasas?.let { "${it}g" } ?: "-"} G",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

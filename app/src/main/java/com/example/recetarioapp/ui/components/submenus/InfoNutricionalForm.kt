@@ -1,4 +1,4 @@
-package com.example.recetarioapp.ui.components
+package com.example.recetarioapp.ui.components.submenus
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -139,7 +139,7 @@ private fun CampoMacro(
     )
 }
 
-private fun Double?.aTexto(): String = when {
+internal fun Double?.aTexto(): String = when {
     this == null -> ""
     this % 1.0 == 0.0 -> this.toLong().toString()
     else -> this.toString()

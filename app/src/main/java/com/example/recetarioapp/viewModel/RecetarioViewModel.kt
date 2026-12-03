@@ -3,7 +3,6 @@ package com.example.recetarioapp.viewModel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.room.Transaction
 import androidx.room.withTransaction
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta
@@ -104,10 +103,6 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
 
     fun getRecetaId(recetaId: Long): Flow<Receta?> = recetaDao.getById(recetaId)
     fun getRecetaConInfoById(recetaId: Long): Flow<RecetaConInfo?> = recetaDao.getRecetaInfo(recetaId)
-
-    fun guardarReceta(receta: Receta) {
-        viewModelScope.launch { recetaDao.upsert(receta) }
-    }
 
     fun deleteReceta(recetaId: Long) {
         viewModelScope.launch { recetaDao.deleteById(recetaId) }

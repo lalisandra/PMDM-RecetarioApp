@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.InfoNutricional
+import com.example.recetarioapp.ui.components.submenus.aTexto
 
 @Composable
 fun InfoRecetaCard(
@@ -72,7 +73,7 @@ fun InfoRecetaCard(
                     )
                     Text(
                         modifier = Modifier,
-                        text = "${info.calorias} Kcal",
+                        text = "${info.calorias.aTexto()} Kcal",
                         style = MaterialTheme.typography.headlineSmall
                     )
                 }
@@ -139,7 +140,7 @@ fun MacroChip (
         Column(
 
         ) {
-            val texto = cant?.let { "$it g" } ?: "—"
+            val texto = cant?.let { "${it.aTexto()} g" } ?: "—"
             Text(
                 text = texto,
                 style = MaterialTheme.typography.titleMedium
