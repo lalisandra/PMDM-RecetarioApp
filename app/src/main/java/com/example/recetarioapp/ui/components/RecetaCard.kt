@@ -53,6 +53,7 @@ fun RecetaCard (
                 Text(
                     text = receta.nombre,
                     style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(

@@ -115,7 +115,7 @@ fun RecetaFormScreen(
 
         SingleChoiceSegmentedButtonRow(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             dificultadOptions.forEachIndexed { index, label ->
                 SegmentedButton(
@@ -226,7 +226,7 @@ fun SeccionFormItem(
         modifier = modifier,
         onClick = onClick,
         colors = CardDefaults.outlinedCardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer
         )
     ) {
         Row(
@@ -244,7 +244,11 @@ fun SeccionFormItem(
                     )
                 },
                 headlineContent = {
-                    Text(text = titulo, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = titulo,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onTertiaryContainer
+                    )
                 },
                 supportingContent = contenido
             )

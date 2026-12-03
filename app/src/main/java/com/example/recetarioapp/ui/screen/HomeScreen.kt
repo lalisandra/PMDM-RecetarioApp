@@ -74,7 +74,10 @@ fun FavScroll (
                 colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
                 contentDescription = "Fav Icon")
             Spacer(Modifier.width(8.dp))
-            Text( text = "Mis recetas favoritas", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "Mis recetas favoritas",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary)
         }
         HorizontalDivider()
 
@@ -117,7 +120,7 @@ fun RecetaHomeCard(
         modifier = modifier
             .width(140.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer
         ),
         onClick = { onClick(receta.id)}
     ) {
@@ -139,6 +142,7 @@ fun RecetaHomeCard(
                 modifier = Modifier.height(48.dp),
                 text = receta.nombre,
                 style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onTertiaryContainer,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center

@@ -1,5 +1,6 @@
 package com.example.recetarioapp.navegacion
 
+import androidx.compose.foundation.Image
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -9,6 +10,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -33,8 +35,8 @@ fun MyAppTopBar (
 
     TopAppBar(
         title = {
-            Text( text =
-                when (currentRoute) {
+            Text(
+                text = when (currentRoute) {
                     Rutas.HOME -> "Recetario App"
                     Rutas.DETALLE -> "Receta"
                     Rutas.PERFIL -> "Mi perfil"
@@ -42,13 +44,18 @@ fun MyAppTopBar (
                     Rutas.NUEVA_RECETA -> "Nueva Receta"
                     Rutas.EDITAR_RECETA -> "Editar Receta"
                     else -> ""
-                }
+                },
+                color = MaterialTheme.colorScheme.onPrimaryContainer
             )
         },
         navigationIcon = {
             if(currentRoute != Rutas.HOME) {
                 IconButton(onClick = { navController.popBackStack() }) {
-                    Icon(painter = painterResource(R.drawable.arrow_back), contentDescription = "Volver" )
+                    Image(
+                        painter = painterResource(R.drawable.arrow_back),
+                        contentDescription = "Volver",
+                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onPrimaryContainer)
+                    )
                 }
             }
         },

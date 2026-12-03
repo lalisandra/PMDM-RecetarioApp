@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.compose.RecetarioAppTheme
 
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta
@@ -62,7 +63,7 @@ fun RecetasList(
                     modifier = Modifier
                         .fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer
                     ),
                     onClick = { onNuevaRecetaClick() }
                 ) {
@@ -88,14 +89,34 @@ fun RecetasList(
 @Preview(showBackground = true)
 @Composable
 fun RecetaListPreview(){
-    RecetasList(
-        modifier = Modifier,
-        recetas = listOf(
-            Receta( id = 0, nombre = "Receta I", tiempo = 5, dificultad = Dificultad.FACIL, descripcion = " " ),
-            Receta( id = 0, nombre = "Receta II", tiempo = 15, dificultad = Dificultad.MEDIA, descripcion = " " ),
-            Receta( id = 0, nombre = "Receta III", tiempo = 25, dificultad = Dificultad.DIFICIL, descripcion = " " )
-        ),
-        onRecetaClick = { },
-        onNuevaRecetaClick = { }
-    )
+    RecetarioAppTheme{
+        RecetasList(
+            modifier = Modifier,
+            recetas = listOf(
+                Receta(
+                    id = 0,
+                    nombre = "Receta I",
+                    tiempo = 5,
+                    dificultad = Dificultad.FACIL,
+                    descripcion = " "
+                ),
+                Receta(
+                    id = 0,
+                    nombre = "Receta II",
+                    tiempo = 15,
+                    dificultad = Dificultad.MEDIA,
+                    descripcion = " "
+                ),
+                Receta(
+                    id = 0,
+                    nombre = "Receta III",
+                    tiempo = 25,
+                    dificultad = Dificultad.DIFICIL,
+                    descripcion = " "
+                )
+            ),
+            onRecetaClick = { },
+            onNuevaRecetaClick = { }
+        )
+    }
 }

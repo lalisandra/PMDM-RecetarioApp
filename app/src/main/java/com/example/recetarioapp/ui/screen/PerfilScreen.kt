@@ -39,7 +39,7 @@ fun PerfilScreen (
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(0.3f, true),
-            color = MaterialTheme.colorScheme.secondaryContainer
+            color = MaterialTheme.colorScheme.primaryContainer
         ) {
 
             Column(
@@ -55,7 +55,7 @@ fun PerfilScreen (
                         .clip(CircleShape)
                         .border(
                             width = 8.dp,
-                            color = MaterialTheme.colorScheme.primary,
+                            color = MaterialTheme.colorScheme.tertiary,
                             shape = CircleShape
                         ),
                     painter = painterResource(R.drawable.naruto),
@@ -68,6 +68,7 @@ fun PerfilScreen (
                         .weight(0.2f),
                     text = "Naruto Uzumaki",
                     style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             }
 

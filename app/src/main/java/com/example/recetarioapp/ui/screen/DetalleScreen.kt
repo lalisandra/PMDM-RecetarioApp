@@ -45,7 +45,7 @@ fun DetalleScreen(
         Surface(
             modifier = Modifier
                 .fillMaxWidth(),
-            color = MaterialTheme.colorScheme.secondaryContainer
+            color = MaterialTheme.colorScheme.primaryContainer
         ) {
             Column(
                 modifier = Modifier
@@ -68,7 +68,7 @@ fun DetalleScreen(
                         .fillMaxWidth(),
                     text = receta.nombre,
                     style = MaterialTheme.typography.displaySmall,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     maxLines = 2,
                 )
 
@@ -82,7 +82,10 @@ fun DetalleScreen(
                         contentDescription = "Tiempo"
                     )
 
-                    Text(text = ": ${receta.tiempo}", style = MaterialTheme.typography.headlineMedium)
+                    Text(
+                        text = ": ${receta.tiempo}",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer)
 
                     Spacer(modifier = Modifier.width(16.dp))
 
@@ -92,7 +95,10 @@ fun DetalleScreen(
                         contentDescription = "Dificultad"
                     )
 
-                    Text(text = ": ${receta.dificultad}", style = MaterialTheme.typography.headlineMedium)
+                    Text(text = ": ${receta.dificultad}",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
                 }
 
             }
@@ -123,13 +129,6 @@ fun DetalleScreen(
         }
 
     }
-
-}
-
-@Composable
-fun InfoRecetaForm (
-
-){
 
 }
 

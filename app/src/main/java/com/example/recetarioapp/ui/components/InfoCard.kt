@@ -34,7 +34,7 @@ fun InfoRecetaCard(
             modifier = modifier
                 .fillMaxWidth(),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer
             ),
         ) {
             Text(
@@ -49,7 +49,7 @@ fun InfoRecetaCard(
             modifier = modifier
                 .fillMaxWidth(),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer
+                containerColor = MaterialTheme.colorScheme.tertiaryContainer
             ),
         ) {
             Column(
