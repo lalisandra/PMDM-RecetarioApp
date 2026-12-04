@@ -8,6 +8,8 @@ import com.example.recetarioapp.model.dao.InfoNutricionalDao
 import com.example.recetarioapp.model.dao.PasoRecetaDao
 import com.example.recetarioapp.model.dao.RecetaDao
 import com.example.recetarioapp.model.entities.InfoNutricional
+import com.example.recetarioapp.model.entities.MenuDia
+import com.example.recetarioapp.model.entities.MenuReceta
 import com.example.recetarioapp.model.entities.PasoReceta
 import com.example.recetarioapp.model.entities.Receta
 
@@ -16,7 +18,9 @@ import com.example.recetarioapp.model.entities.Receta
     entities = [
         Receta:: class,
         InfoNutricional::class,
-        PasoReceta::class
+        PasoReceta::class,
+        MenuDia::class,
+        MenuReceta::class
     ],
     version = 1,
     exportSchema = false

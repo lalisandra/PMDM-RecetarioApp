@@ -58,7 +58,7 @@ object DatosPrecarga {
                 recetaId = 0,
                 calorias = 420.0,
                 proteinas = 32.0,
-                hidratos = 18.0,
+                hidratos = null,
                 grasas = 25.0
             ),
             pasos = listOf(
@@ -77,13 +77,7 @@ object DatosPrecarga {
                 dificultad = Dificultad.DIFICIL,
                 descripcion = "Capas de pasta fresca rellenas de carne picada, salsa de tomate y bechamel, gratinadas con abundante queso."
             ),
-            info = InfoNutricional(
-                recetaId = 0,
-                calorias = 600.0,
-                proteinas = 32.0,
-                hidratos = 45.0,
-                grasas = 32.0
-            ),
+            info = null,
             pasos = listOf(
                 "Pica la cebolla, la zanahoria y el ajo y sofríelos en una cazuela con aceite a fuego medio.",
                 "Añade la carne picada, salpimienta y cocina hasta que pierda el color rosado.",
