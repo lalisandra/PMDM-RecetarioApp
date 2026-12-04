@@ -3,10 +3,11 @@ package com.example.recetarioapp.model.entities
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
-import androidx.room.PrimaryKey
+
 
 @Entity(
-    primaryKeys = [ "recetaId", "menuId" ],
+    tableName = "menu_receta",
+    primaryKeys = [ "momento", "menuId" ],
     foreignKeys = [
         ForeignKey(
             entity = Receta::class,
@@ -32,6 +33,6 @@ data class MenuReceta (
 )
 
 object Momento {
-    val COMIDA = "comida"
-    val CENA = "cena"
+    const val COMIDA = "comida"
+    const val CENA = "cena"
 }
