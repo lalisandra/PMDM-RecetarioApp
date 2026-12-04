@@ -5,6 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.recetarioapp.model.dao.InfoNutricionalDao
+import com.example.recetarioapp.model.dao.MenuDiaDao
 import com.example.recetarioapp.model.dao.PasoRecetaDao
 import com.example.recetarioapp.model.dao.RecetaDao
 import com.example.recetarioapp.model.entities.InfoNutricional
@@ -22,7 +23,7 @@ import com.example.recetarioapp.model.entities.Receta
         MenuDia::class,
         MenuReceta::class
     ],
-    version = 1,
+    version = 3,
     exportSchema = false
 )
 abstract class RecetarioDatabase: RoomDatabase() {
@@ -31,7 +32,7 @@ abstract class RecetarioDatabase: RoomDatabase() {
     abstract fun recetaDao(): RecetaDao
     abstract fun infoNutricionalDao(): InfoNutricionalDao
     abstract fun pasoRecetaDao(): PasoRecetaDao
-
+    abstract fun menuDiaDao(): MenuDiaDao
     companion object {
         @Volatile
         private var INSTANCE: RecetarioDatabase? = null

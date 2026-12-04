@@ -9,6 +9,7 @@ import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
 import com.example.recetarioapp.model.entities.InfoNutricional
+import com.example.recetarioapp.model.entities.MenuDia
 import com.example.recetarioapp.model.entities.PasoReceta
 import com.example.recetarioapp.model.relations.RecetaCompleta
 import kotlinx.coroutines.flow.Flow
@@ -23,6 +24,8 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
     private val infoDao = database.infoNutricionalDao()
     private val pasosDao = database.pasoRecetaDao()
 
+    private val menuDiaDao = database.menuDiaDao()
+
     val listaRecetas = recetaDao.getAll().stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -34,6 +37,7 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
         viewModelScope.launch {
             if (recetaDao.contarRecetas() == 0) {
                 database.withTransaction {
+                    //Insertar las recetas con sus infoNutricional y sus pasos
                     DatosPrecarga.recetas.forEach { (receta, info, pasos) ->
                         val id = recetaDao.insert(receta)
                         info?.let { infoDao.upsert(it.copy(recetaId = id)) }
@@ -43,6 +47,9 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
                             }
                         )
                     }
+
+                    //Insertar los 7 menuDia
+                    menuDiaDao.insertAll((1L..7L).map { MenuDia(it) })
                 }
             }
         }
