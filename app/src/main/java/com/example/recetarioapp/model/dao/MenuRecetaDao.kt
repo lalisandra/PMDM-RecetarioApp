@@ -1,18 +1,20 @@
 package com.example.recetarioapp.model.dao
 
+import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
 import com.example.recetarioapp.model.entities.MenuReceta
 import com.example.recetarioapp.model.relations.RecetaEnMenu
 import kotlinx.coroutines.flow.Flow
 
+@Dao
 interface MenuRecetaDao {
 
     @Upsert
-    suspend fun upsert(menuReceta: MenuReceta)
+    suspend fun asignarReceta(menuReceta: MenuReceta)
 
-    @Query("DELETE FROM menu_receta WHERE recetaId = :recetaId AND momento = :momento")
-    suspend fun delete(recetaId: Long, momento: String)
+    @Query("DELETE FROM menu_receta WHERE menuId = :menuId AND momento = :momento")
+    suspend fun quitarReceta(menuId: Long, momento: String)
 
     @Query("""
         SELECT menu_receta.menuId, menu_receta.momento, receta.*
