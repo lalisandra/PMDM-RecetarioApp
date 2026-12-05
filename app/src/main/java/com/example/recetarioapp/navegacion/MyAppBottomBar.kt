@@ -33,6 +33,13 @@ fun MyAppBottomBar (
         )
 
         NavigationBarItem(
+            selected = currentRoute == Rutas.MENU,
+            onClick = { navController.navigate(Rutas.MENU)},
+            icon = { Icon(painter = painterResource(R.drawable.planificador), contentDescription = "Menu")},
+            label = { Text("Menú")}
+        )
+
+        NavigationBarItem(
             selected = currentRoute == Rutas.RECETAS,
             onClick = { navController.navigate(Rutas.RECETAS)},
             icon = { Icon(painter = painterResource(R.drawable.lists_icon), contentDescription = "Recetas")},

@@ -16,6 +16,7 @@ import com.example.recetarioapp.ui.screen.HomeScreen
 import com.example.recetarioapp.ui.screen.PerfilScreen
 import com.example.recetarioapp.ui.screen.RecetaFormScreen
 import com.example.recetarioapp.ui.screen.ListaRecetasScreen
+import com.example.recetarioapp.ui.screen.MenuSemanalScreen
 import com.example.recetarioapp.viewModel.RecetarioViewModel
 
 object Rutas {
@@ -23,9 +24,9 @@ object Rutas {
     const val RECETAS = "recetas"
     const val DETALLE = "detalle/{recetaId}"
     const val PERFIL = "perfil"
+    const val MENU = "menu"
 
     const val NUEVA_RECETA = "nueva_receta"
-
     const val EDITAR_RECETA = "editar_receta/{recetaId}"
 
     fun detalleConId(recetaId: Long) = "detalle/$recetaId"
@@ -40,7 +41,8 @@ fun AppNavHost (
 
     val viewModel: RecetarioViewModel = viewModel()
 
-    val listarecetas by viewModel.listaRecetas.collectAsStateWithLifecycle()
+    val listaRecetas by viewModel.listaRecetas.collectAsStateWithLifecycle()
+    val menuSemanal by viewModel.menuSemanal.collectAsStateWithLifecycle()
 
     NavHost(
         navController = navController,
@@ -50,7 +52,7 @@ fun AppNavHost (
         composable(Rutas.HOME) {
             HomeScreen(
                 modifier = Modifier,
-                recetas = listarecetas,
+                recetas = listaRecetas,
                 onFavRecetaClick = { navController.navigate(Rutas.detalleConId(it))}
             )
         }
@@ -58,7 +60,7 @@ fun AppNavHost (
         composable(Rutas.RECETAS) {
             ListaRecetasScreen(
                 modifier = Modifier,
-                recetas = listarecetas,
+                recetas = listaRecetas,
                 onRecetaClick = { navController.navigate(Rutas.detalleConId(it)) },
                 onNuevaRecetaClick = { navController.navigate(Rutas.NUEVA_RECETA) }
 
@@ -68,6 +70,15 @@ fun AppNavHost (
         composable (Rutas.PERFIL) {
             PerfilScreen(
                 modifier = Modifier
+            )
+        }
+
+        composable(Rutas.MENU) {
+            MenuSemanalScreen(
+                listaRecetas = listaRecetas,
+                menuSemanal = menuSemanal,
+                onAsignar = { _,_,_ -> },
+                onQuitar = { _,_ -> }
             )
         }
 

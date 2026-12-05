@@ -67,7 +67,7 @@ fun MenuDiaCard (
                 OutlinedCard(
                     modifier = Modifier
                         .fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
+                    colors = CardDefaults.outlinedCardColors(
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer
                     ),
                     onClick = { }
@@ -111,7 +111,7 @@ fun MenuDiaCard (
                 OutlinedCard(
                     modifier = Modifier
                         .fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
+                    colors = CardDefaults.outlinedCardColors(
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer
                     ),
                     onClick = { }

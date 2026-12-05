@@ -34,12 +34,13 @@ fun MyAppTopBar (
         title = {
             Text(
                 text = when (currentRoute) {
-                    Rutas.HOME -> "Recetario App"
-                    Rutas.DETALLE -> "Receta"
-                    Rutas.PERFIL -> "Mi perfil"
-                    Rutas.RECETAS -> "Todas mis recetas"
-                    Rutas.NUEVA_RECETA -> "Nueva Receta"
-                    Rutas.EDITAR_RECETA -> "Editar Receta"
+                    Rutas.HOME -> "Recetario App."
+                    Rutas.DETALLE -> "Receta."
+                    Rutas.PERFIL -> "Mi perfil."
+                    Rutas.RECETAS -> "Todas mis recetas."
+                    Rutas.MENU -> "Menú Semanal."
+                    Rutas.NUEVA_RECETA -> "Nueva Receta."
+                    Rutas.EDITAR_RECETA -> "Editar Receta."
                     else -> ""
                 }
             )

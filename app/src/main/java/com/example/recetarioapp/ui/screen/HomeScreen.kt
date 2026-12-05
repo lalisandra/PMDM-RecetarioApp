@@ -30,7 +30,10 @@ import androidx.compose.ui.unit.dp
 import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
+import com.example.recetarioapp.model.entities.MenuDia
 import com.example.recetarioapp.model.entities.Receta
+import com.example.recetarioapp.ui.components.MenuDiaCard
+import com.example.recetarioapp.viewModel.MenuDiaUI
 
 @Composable
 fun HomeScreen (
