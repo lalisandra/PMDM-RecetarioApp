@@ -138,9 +138,19 @@ fun SelectorRecetaMenuForm(
                 }
                 item {
                     ListItem(
-                        modifier = Modifier.clickable { onNuevaReceta() },
-                        headlineContent = { Text("Nueva Receta") },
-                        colors = ListItemDefaults.colors(Color.Transparent )
+                        modifier = Modifier.clickable { cerrar { onNuevaReceta()} },
+                        headlineContent = {
+                            Text(
+                                text = "Nueva Receta",
+                                color = MaterialTheme.colorScheme.primary
+                            ) },
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(R.drawable.edit_icon),
+                                contentDescription = "Nueva Receta"
+                            )
+                        },
+                        colors = ListItemDefaults.colors( containerColor = Color.Transparent )
                     )
                 }
             }

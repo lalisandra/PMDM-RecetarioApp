@@ -130,7 +130,9 @@ fun MenuSemanalScreen (
                 huecoSeleccionado = null
             },
             onCerrar = { huecoSeleccionado = null },
-            onNuevaReceta = { onNuevaReceta() }
+            onNuevaReceta = {
+                huecoSeleccionado = null
+                onNuevaReceta() }
         )
     }
 
