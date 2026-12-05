@@ -5,12 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -25,13 +22,15 @@ import androidx.compose.ui.unit.dp
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
 import com.example.recetarioapp.model.entities.MenuDia
+import com.example.recetarioapp.model.entities.Momento
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 import com.example.recetarioapp.viewModel.MenuDiaUI
 
 @Composable
 fun MenuDiaCard (
-    menuDiaUI: MenuDiaUI
+    menuDiaUI: MenuDiaUI,
+    onMomentoClick: (momento: String) -> Unit
 ) {
 
     Card(
@@ -70,7 +69,7 @@ fun MenuDiaCard (
                     colors = CardDefaults.outlinedCardColors(
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer
                     ),
-                    onClick = { }
+                    onClick = { onMomentoClick(Momento.COMIDA) }
                 ) {
                     Row(
                         modifier = Modifier
@@ -89,7 +88,7 @@ fun MenuDiaCard (
                             modifier = Modifier.size(24.dp),
                             painter = painterResource(R.drawable.arrow_right),
                             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onTertiaryContainer),
-                            contentDescription = "Comida"
+                            contentDescription = "Cambiar comida"
                         )
                     }
                 }
@@ -105,7 +104,7 @@ fun MenuDiaCard (
                     modifier = Modifier.size(32.dp),
                     painter = painterResource(R.drawable.cena),
                     colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSecondaryContainer),
-                    contentDescription = "Comida"
+                    contentDescription = "Cena"
                 )
 
                 OutlinedCard(
@@ -114,7 +113,7 @@ fun MenuDiaCard (
                     colors = CardDefaults.outlinedCardColors(
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer
                     ),
-                    onClick = { }
+                    onClick = { onMomentoClick(Momento.CENA) }
                 ) {
                     Row(
                         modifier = Modifier
@@ -133,7 +132,7 @@ fun MenuDiaCard (
                             modifier = Modifier.size(24.dp),
                             painter = painterResource(R.drawable.arrow_right),
                             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onTertiaryContainer),
-                            contentDescription = "Comida"
+                            contentDescription = "Cambiar cena"
                         )
 
                     }
@@ -158,7 +157,8 @@ fun MenuDiaCardPreview() {
                     dificultad = Dificultad.MEDIA,
                     descripcion = "La clásica receta italiana elaborada con huevo, queso parmesano, panceta y pimienta negra. Cremosa y llena de sabor."
                 )
-            )
+            ),
+            onMomentoClick = { }
         )
     }
 }

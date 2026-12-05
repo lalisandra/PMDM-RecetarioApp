@@ -75,10 +75,18 @@ fun AppNavHost (
 
         composable(Rutas.MENU) {
             MenuSemanalScreen(
+                modifier = Modifier,
                 listaRecetas = listaRecetas,
                 menuSemanal = menuSemanal,
-                onAsignar = { _,_,_ -> },
-                onQuitar = { _,_ -> }
+                onAsignar = { dia, momento, recetaId ->
+                    viewModel.asignarRecetaMenu(dia, momento, recetaId)
+                },
+                onQuitar = { dia, momento ->
+                    viewModel.quitarRecetaMenu(dia, momento)
+                },
+                onNuevaReceta = {
+                    navController.navigate(Rutas.NUEVA_RECETA)
+                }
             )
         }
 
