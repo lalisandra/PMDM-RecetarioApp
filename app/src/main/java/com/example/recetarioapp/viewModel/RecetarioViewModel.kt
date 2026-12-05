@@ -10,10 +10,12 @@ import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.MenuDia
+import com.example.recetarioapp.model.entities.Momento
 import com.example.recetarioapp.model.entities.PasoReceta
 import com.example.recetarioapp.model.relations.RecetaCompleta
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -23,10 +25,27 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
     private val recetaDao = database.recetaDao()
     private val infoDao = database.infoNutricionalDao()
     private val pasosDao = database.pasoRecetaDao()
-
     private val menuDiaDao = database.menuDiaDao()
+    private val menuRecetaDao = database.menuRecetaDao()
 
     val listaRecetas = recetaDao.getAll().stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = emptyList()
+    )
+
+    val menuSemanal = combine(
+        menuDiaDao.getAll(),
+        menuRecetaDao.getMenuSemanal()) { dias, huecos ->
+
+        dias.map { dia ->
+            MenuDiaUI(
+                menuDia = dia,
+                comida = huecos.find { it.menuId == dia.nDia && it.momento == Momento.COMIDA  }?.receta,
+                cena = huecos.find { it.menuId == dia.nDia && it.momento == Momento.CENA  }?.receta
+            )
+        }
+    }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = emptyList()

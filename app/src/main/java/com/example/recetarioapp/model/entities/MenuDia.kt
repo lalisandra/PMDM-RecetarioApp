@@ -12,12 +12,12 @@ data class MenuDia(
 ){
     val dia : String
         get() = when(nDia){
-            2L -> "Lunes"
-            3L -> "Martes"
-            4L -> "Miércoles"
-            5L -> "Jueves"
-            6L -> "Viernes"
-            7L -> "Sábado"
+            1L -> "Lunes"
+            2L -> "Martes"
+            3L -> "Miércoles"
+            4L -> "Jueves"
+            5L -> "Viernes"
+            6L -> "Sábado"
             else -> "Domingo"
         }
 }

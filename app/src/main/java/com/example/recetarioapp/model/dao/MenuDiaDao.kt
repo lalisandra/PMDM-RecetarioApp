@@ -13,7 +13,7 @@ interface MenuDiaDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(lista: List<MenuDia>)
 
-    @Query("SELECT * FROM menu_dia")
+    @Query("SELECT * FROM menu_dia ORDER BY nDia")
     fun getAll(): Flow<List<MenuDia>>
 
 }
