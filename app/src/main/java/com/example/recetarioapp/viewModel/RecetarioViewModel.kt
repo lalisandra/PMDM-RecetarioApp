@@ -10,6 +10,7 @@ import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.MenuDia
+import com.example.recetarioapp.model.entities.MenuReceta
 import com.example.recetarioapp.model.entities.Momento
 import com.example.recetarioapp.model.entities.PasoReceta
 import com.example.recetarioapp.model.relations.RecetaCompleta
@@ -112,6 +113,27 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
 
     fun deleteReceta(recetaId: Long) {
         viewModelScope.launch { recetaDao.deleteById(recetaId) }
+    }
+
+    fun asignarRecetaMenu (dia: Long, momento: String, recetaId: Long) {
+        viewModelScope.launch {
+            menuRecetaDao.asignarReceta(
+                MenuReceta(
+                    menuId = dia,
+                    momento = momento,
+                    recetaId = recetaId
+                )
+            )
+        }
+    }
+
+    fun quitarRecetaMenu (dia: Long, momento: String) {
+        viewModelScope.launch {
+            menuRecetaDao.quitarReceta(
+                menuId = dia,
+                momento = momento
+            )
+        }
     }
 
 
