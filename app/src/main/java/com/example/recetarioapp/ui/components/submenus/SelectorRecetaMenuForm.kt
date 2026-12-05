@@ -147,7 +147,8 @@ fun SelectorRecetaMenuForm(
                         leadingContent = {
                             Icon(
                                 painter = painterResource(R.drawable.edit_icon),
-                                contentDescription = "Nueva Receta"
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary
                             )
                         },
                         colors = ListItemDefaults.colors( containerColor = Color.Transparent )
