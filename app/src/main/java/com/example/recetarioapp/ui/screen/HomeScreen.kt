@@ -1,6 +1,7 @@
 package com.example.recetarioapp.ui.screen
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -45,14 +47,18 @@ fun HomeScreen (
     menuHoy: MenuDiaUI,
     onFavRecetaClick: (Long) -> Unit
 ) {
+    val scrollState = ScrollState(0)
+
     Surface() {
         Column(
             modifier = modifier
-                .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(12.dp)
+                .verticalScroll(scrollState),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+
         ) {
 
-            WidjetHeader(
+            WidgetHeader(
                 icono = R.drawable.favorite_icon,
                 texto = "Mis recetas favoritas"
             )
@@ -62,9 +68,9 @@ fun HomeScreen (
                 onRecetaClick = { onFavRecetaClick(it) }
             )
 
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.height(8.dp))
 
-            WidjetHeader(
+            WidgetHeader(
                 icono = R.drawable.planificador,
                 texto = "El menú de hoy"
             )
@@ -80,7 +86,7 @@ fun HomeScreen (
 }
 
 @Composable
-fun WidjetHeader (
+fun WidgetHeader (
     icono: Int,
     texto: String,
 ) {
@@ -91,7 +97,7 @@ fun WidjetHeader (
             modifier = Modifier.size(24.dp),
             painter = painterResource(icono),
             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
-            contentDescription = "Fav Icon")
+            contentDescription = null)
         Spacer(Modifier.width(8.dp))
         Text(
             text = texto,
@@ -163,7 +169,13 @@ fun MenuHoy(
                                 containerColor = MaterialTheme.colorScheme.tertiaryContainer
                             )
                         ) {
-                            Text("Sin planificar")
+                            Text(
+                                modifier = Modifier
+                                    .padding(8.dp)
+                                    .align(Alignment.CenterHorizontally),
+                                text = "Sin planificar",
+                                style = MaterialTheme.typography.titleSmall
+                            )
                         }
                     }
                 }
@@ -189,8 +201,7 @@ fun MenuHoy(
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.tertiaryContainer
-                            ),
-
+                            )
                         ) {
                             Text(
                                 modifier = Modifier
