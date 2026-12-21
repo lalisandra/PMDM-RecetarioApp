@@ -80,13 +80,7 @@ class RecetarioRepository (
             database.withTransaction {
                 //Insertar las recetas con sus infoNutricional y sus pasos
                 DatosPrecarga.recetas.forEach { (receta, info, pasos) ->
-                    val id = recetaDao.insert(receta)
-                    info?.let { infoDao.upsert(it.copy(recetaId = id)) }
-                    pasosDao.insertAll(
-                        pasos.mapIndexed { index, texto ->
-                            PasoReceta(recetaId = id, orden = index, texto = texto)
-                        }
-                    )
+                    guardarRecetaCompleta(receta, info, pasos)
                 }
 
                 //Insertar los 7 menuDia
