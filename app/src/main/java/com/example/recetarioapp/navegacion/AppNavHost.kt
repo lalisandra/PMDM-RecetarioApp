@@ -121,7 +121,7 @@ fun AppNavHost (
             RecetaFormScreen(
                 modifier = Modifier,
                 onSaveClick = { receta, info, pasos ->
-                    viewModel.guardarRecetaConInfo(
+                    viewModel.guardarRecetaCompleta(
                         receta = receta,
                         info = info,
                         pasos = pasos,
@@ -153,7 +153,7 @@ fun AppNavHost (
                 RecetaFormScreen(
                     modifier = Modifier,
                     onSaveClick = { recetaActualizada, info, pasos ->
-                        viewModel.guardarRecetaConInfo(
+                        viewModel.guardarRecetaCompleta(
                             receta = recetaActualizada,
                             info = info,
                             pasos = pasos,
