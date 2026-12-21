@@ -11,13 +11,16 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.example.recetarioapp.model.entities.MenuDia
 import com.example.recetarioapp.ui.screen.DetalleScreen
 import com.example.recetarioapp.ui.screen.HomeScreen
 import com.example.recetarioapp.ui.screen.PerfilScreen
 import com.example.recetarioapp.ui.screen.RecetaFormScreen
 import com.example.recetarioapp.ui.screen.ListaRecetasScreen
 import com.example.recetarioapp.ui.screen.MenuSemanalScreen
+import com.example.recetarioapp.viewModel.MenuDiaUI
 import com.example.recetarioapp.viewModel.RecetarioViewModel
+import java.util.Calendar
 
 object Rutas {
     const val HOME = "home"
@@ -50,9 +53,15 @@ fun AppNavHost (
         modifier = modifier
     ){
         composable(Rutas.HOME) {
+
+            val today = (Calendar.getInstance().get(Calendar.DAY_OF_WEEK).toLong() + 5) % 7 + 1
+
+            val menuHoy: MenuDiaUI = menuSemanal.find { it.menuDia.nDia == today } ?: MenuDiaUI( menuDia = MenuDia(today), null, null)
+
             HomeScreen(
                 modifier = Modifier,
                 recetas = listaRecetas,
+                menuHoy = menuHoy,
                 onFavRecetaClick = { navController.navigate(Rutas.detalleConId(it))}
             )
         }

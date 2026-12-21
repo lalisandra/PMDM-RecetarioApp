@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -30,12 +31,18 @@ import androidx.compose.ui.unit.dp
 import com.example.recetarioapp.ui.theme.RecetarioAppTheme
 import com.example.recetarioapp.R
 import com.example.recetarioapp.model.entities.Dificultad
+import com.example.recetarioapp.model.entities.MenuDia
 import com.example.recetarioapp.model.entities.Receta
+import com.example.recetarioapp.viewModel.MenuDiaUI
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 @Composable
 fun HomeScreen (
     modifier: Modifier,
     recetas: List<Receta>,
+    menuHoy: MenuDiaUI,
     onFavRecetaClick: (Long) -> Unit
 ) {
     Surface() {
@@ -45,9 +52,26 @@ fun HomeScreen (
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
 
+            WidjetHeader(
+                icono = R.drawable.favorite_icon,
+                texto = "Mis recetas favoritas"
+            )
             FavScroll(
                 modifier = Modifier.fillMaxWidth(),
                 recetas = recetas,
+                onRecetaClick = { onFavRecetaClick(it) }
+            )
+
+            Spacer(Modifier.width(8.dp))
+
+            WidjetHeader(
+                icono = R.drawable.planificador,
+                texto = "El menú de hoy"
+            )
+            MenuHoy(
+                dia = menuHoy.menuDia.dia,
+                comida = menuHoy.comida,
+                cena = menuHoy.cena,
                 onRecetaClick = { onFavRecetaClick(it) }
             )
 
@@ -56,56 +80,152 @@ fun HomeScreen (
 }
 
 @Composable
+fun WidjetHeader (
+    icono: Int,
+    texto: String,
+) {
+    Row (
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Image(
+            modifier = Modifier.size(24.dp),
+            painter = painterResource(icono),
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
+            contentDescription = "Fav Icon")
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = texto,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary)
+    }
+    HorizontalDivider()
+}
+
+@Composable
+fun MenuHoy(
+    dia: String,
+    comida: Receta?,
+    cena: Receta?,
+    onRecetaClick: (Long) -> Unit
+) {
+
+    val fecha = remember {
+        SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Calendar.getInstance().time)
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = dia,
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            Text(
+                text = fecha,
+                style = MaterialTheme.typography.titleSmall
+            )
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.onPrimaryContainer)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Column(
+                    modifier = Modifier.weight(0.5f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "Comida",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+
+                    if (comida != null) {
+                        RecetaHomeCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            receta = comida,
+                            onClick = { onRecetaClick(comida.id)}
+                        )
+                    } else {
+                        Card (
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                            )
+                        ) {
+                            Text("Sin planificar")
+                        }
+                    }
+                }
+
+                Column(
+                    modifier = Modifier.weight(0.5f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "Cena",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+
+                    if (cena != null) {
+                        RecetaHomeCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            receta = cena,
+                            onClick = { onRecetaClick(cena.id)}
+                        )
+                    } else {
+                        Card (
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                            ),
+
+                        ) {
+                            Text(
+                                modifier = Modifier
+                                    .padding(8.dp)
+                                    .align(Alignment.CenterHorizontally),
+                                text = "Sin planificar",
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+}
+
+
+
+@Composable
 fun FavScroll (
     modifier: Modifier,
     recetas: List<Receta>,
     onRecetaClick: (Long) -> Unit
 ) {
-    Column(
-        modifier = modifier,
+    LazyRow(
+        modifier = modifier.padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-
-        Row (
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Image(
-                modifier = Modifier.size(24.dp),
-                painter = painterResource(R.drawable.favorite_icon),
-                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
-                contentDescription = "Fav Icon")
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "Mis recetas favoritas",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary)
-        }
-        HorizontalDivider()
-
-        LazyRow(
-            modifier = Modifier.padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(recetas) {
-                RecetaHomeCard(
-                    modifier = Modifier,
-                    receta = it,
-                    onClick = { onRecetaClick(it) }
-                )
-            }
-            items(recetas) {
-                RecetaHomeCard(
-                    modifier = Modifier,
-                    receta = it,
-                    onClick = { onRecetaClick(it) }
-                )
-            }
-            items(recetas) {
-                RecetaHomeCard(
-                    modifier = Modifier,
-                    receta = it,
-                    onClick = { onRecetaClick(it) }
-                )
-            }
+        items(recetas) { receta ->
+            RecetaHomeCard(
+                modifier = Modifier,
+                receta = receta,
+                onClick = { onRecetaClick(receta.id) }
+            )
         }
     }
 }
@@ -164,6 +284,12 @@ fun HomeScreenPreview (){
         HomeScreen(
             modifier = Modifier,
             recetas = recetas,
+            menuHoy = MenuDiaUI(
+                menuDia = MenuDia(1),
+                comida = Receta( id = 0, nombre = "Receta I", tiempo = 5, dificultad = Dificultad.FACIL, descripcion = " " ),
+                cena = null
+                //cena = Receta( id = 0, nombre = "Receta I", tiempo = 5, dificultad = Dificultad.FACIL, descripcion = " " )
+            ),
             onFavRecetaClick = { }
         )
     }

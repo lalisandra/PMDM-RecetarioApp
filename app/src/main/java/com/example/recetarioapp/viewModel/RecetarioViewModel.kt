@@ -39,18 +39,18 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
         menuDiaDao.getAll(),
         menuRecetaDao.getMenuSemanal()) { dias, huecos ->
 
-        dias.map { dia ->
-            MenuDiaUI(
-                menuDia = dia,
-                comida = huecos.find { it.menuId == dia.nDia && it.momento == Momento.COMIDA  }?.receta,
-                cena = huecos.find { it.menuId == dia.nDia && it.momento == Momento.CENA  }?.receta
-            )
-        }
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = emptyList()
-    )
+            dias.map { dia ->
+                MenuDiaUI(
+                    menuDia = dia,
+                    comida = huecos.find { it.menuId == dia.nDia && it.momento == Momento.COMIDA  }?.receta,
+                    cena = huecos.find { it.menuId == dia.nDia && it.momento == Momento.CENA  }?.receta
+                )
+            }
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList()
+        )
 
     //Comprobar la Database y si está vacia cargarla.
     init {
