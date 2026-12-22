@@ -1,6 +1,7 @@
 package com.example.recetarioapp.model
 
 import androidx.room.withTransaction
+import com.example.recetarioapp.model.dataClass.RecetaExplorada
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.MenuDia
 import com.example.recetarioapp.model.entities.MenuReceta
@@ -8,10 +9,14 @@ import com.example.recetarioapp.model.entities.PasoReceta
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.relations.RecetaCompleta
 import com.example.recetarioapp.model.relations.RecetaEnMenu
+import com.example.recetarioapp.model.remote.MealApiService
+import com.example.recetarioapp.model.remote.MealsResponseDto
+import com.example.recetarioapp.model.remote.toRecetaExplorada
 import kotlinx.coroutines.flow.Flow
 
 class RecetarioRepository (
-    private val database: RecetarioDatabase
+    private val database: RecetarioDatabase,
+    private val mealApi: MealApiService
 ) {
 
     private val recetaDao = database.recetaDao()
@@ -73,6 +78,10 @@ class RecetarioRepository (
             id
         }
     }
+
+    //Remote { theMealDB }
+    suspend fun explorarRecetas(busqueda:String): List<RecetaExplorada> =
+        mealApi.searchMeals(busqueda).meals?.mapNotNull { it.toRecetaExplorada() } ?: emptyList()
 
     //PrecargaBD
     suspend fun precargaSiBDVacia () {
