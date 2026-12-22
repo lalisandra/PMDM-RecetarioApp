@@ -1,7 +1,6 @@
 package com.example.recetarioapp.viewModel
 
 import android.app.Application
-import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.recetarioapp.model.entities.Receta
@@ -12,20 +11,23 @@ import com.example.recetarioapp.model.entities.Momento
 import com.example.recetarioapp.model.relations.RecetaCompleta
 import com.example.recetarioapp.model.remote.MealApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import retrofit2.Retrofit
 
 class RecetarioViewModel (application: Application): AndroidViewModel(application) {
 
     private val database = getDatabase(application)
-
     private val repository = RecetarioRepository(
         database = database,
         mealApi = MealApi.service
     )
+
+    private val _explorarState = MutableStateFlow<ExplorarUiState>(value = ExplorarUiState.Inicial)
+    val explorarState = _explorarState.asStateFlow()
 
     val listaRecetas = repository.getAllRecetas().stateIn(
         scope = viewModelScope,
@@ -52,21 +54,21 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
     //Comprobar la Database y si está vacia cargarla.
     init {
         viewModelScope.launch { repository.precargaSiBDVacia() }
+    }
+
+    fun explorarRecetas(busqueda: String) {
+
+        _explorarState.value = ExplorarUiState.Cargando
+
         viewModelScope.launch {
             try {
-                var r = repository.explorarRecetas("chicken")
-                Log.d("API", "Tamaño de la respuesta: ${r.size.toString()}")
-                Log.d("API", "Primera receta: ${r[0].nombre}")
-                Log.d("API", "#Pasos: ${r[0].pasos.size.toString()}")
-                Log.d("API", "Paso 1: ${r[0].pasos[0]}")
+                val respuesta = repository.explorarRecetas(busqueda = busqueda)
 
-                r = repository.explorarRecetas("sticky")
-                Log.d("API", "Tamaño de la respuesta: ${r.size.toString()}")
-                Log.d("API", "Primera receta: ${r[0].nombre}")
-                Log.d("API", "#Pasos: ${r[0].pasos.size.toString()}")
-                Log.d("API", "Paso 1: ${r[0].pasos[0]}")
+                if (respuesta.isNotEmpty()) { _explorarState.value = ExplorarUiState.Exito(respuesta) }
+                else { _explorarState.value = ExplorarUiState.SinResultados }
+
             } catch (e: Exception) {
-                Log.d("API", e.message.toString())
+                _explorarState.value = ExplorarUiState.Error("Fallo en la búsqueda. Comprueba tu conexión a Internet")
             }
         }
     }

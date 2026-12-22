@@ -5,7 +5,6 @@ import com.example.recetarioapp.model.entities.Receta
 
 data class MenuDiaUI (
     val menuDia: MenuDia,
-
     val comida: Receta?,
     val cena: Receta?
 )
