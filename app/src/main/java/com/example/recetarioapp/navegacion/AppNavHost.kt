@@ -1,6 +1,7 @@
 package com.example.recetarioapp.navegacion
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -12,7 +13,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.recetarioapp.model.entities.MenuDia
+import com.example.recetarioapp.ui.screen.DetalleRecetaExploradaScreen
 import com.example.recetarioapp.ui.screen.DetalleScreen
+import com.example.recetarioapp.ui.screen.ExplorarScreen
 import com.example.recetarioapp.ui.screen.HomeScreen
 import com.example.recetarioapp.ui.screen.PerfilScreen
 import com.example.recetarioapp.ui.screen.RecetaFormScreen
@@ -28,6 +31,9 @@ object Rutas {
     const val DETALLE = "detalle/{recetaId}"
     const val PERFIL = "perfil"
     const val MENU = "menu"
+
+    const val EXPLORAR = "explorar"
+    const val DETALLE_EXPLORADA = "detalle_explorada"
 
     const val NUEVA_RECETA = "nueva_receta"
     const val EDITAR_RECETA = "editar_receta/{recetaId}"
@@ -71,7 +77,7 @@ fun AppNavHost (
                 modifier = Modifier,
                 recetas = listaRecetas,
                 onRecetaClick = { navController.navigate(Rutas.detalleConId(it)) },
-                onNuevaRecetaClick = { navController.navigate(Rutas.NUEVA_RECETA) }
+                onAnadirRecetaClick = { navController.navigate(Rutas.EXPLORAR) }
 
             )
         }
@@ -114,6 +120,36 @@ fun AppNavHost (
                     modifier = Modifier,
                     recetaCompleta = it
                 )
+            }
+        }
+
+        composable(Rutas.EXPLORAR) {
+            val explorarState by viewModel.explorarState.collectAsStateWithLifecycle()
+
+            ExplorarScreen(
+                modifier = Modifier,
+                estado = explorarState,
+                onBuscar = { viewModel.explorarRecetas(it) },
+                onRecetaClick = {
+                    viewModel.seleccionarRecetaExplorada(it)
+                    navController.navigate(Rutas.DETALLE_EXPLORADA)
+                },
+                onCrearManualClick = { navController.navigate(Rutas.NUEVA_RECETA) }
+            )
+        }
+
+        composable(Rutas.DETALLE_EXPLORADA) {
+            val recetaExplorada by viewModel.recetaExploradaSeleccionada.collectAsStateWithLifecycle()
+
+            //Si no hay receta seleccionada (p. ej. Android cerró la app en segundo plano), se vuelve a Explorar
+            val receta = recetaExplorada
+            if (receta != null) {
+                DetalleRecetaExploradaScreen(
+                    modifier = Modifier,
+                    receta = receta
+                )
+            } else {
+                LaunchedEffect(Unit) { navController.popBackStack() }
             }
         }
 

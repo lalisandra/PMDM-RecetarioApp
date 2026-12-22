@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.recetarioapp.model.entities.Receta
 import com.example.recetarioapp.model.RecetarioDatabase.Companion.getDatabase
 import com.example.recetarioapp.model.RecetarioRepository
+import com.example.recetarioapp.model.dataClass.RecetaExplorada
 import com.example.recetarioapp.model.entities.InfoNutricional
 import com.example.recetarioapp.model.entities.Momento
 import com.example.recetarioapp.model.relations.RecetaCompleta
@@ -28,6 +29,10 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
 
     private val _explorarState = MutableStateFlow<ExplorarUiState>(value = ExplorarUiState.Inicial)
     val explorarState = _explorarState.asStateFlow()
+
+    //Receta de la API elegida en Explorar: la usan su detalle y, después, el formulario
+    private val _recetaExploradaSeleccionada = MutableStateFlow<RecetaExplorada?>(null)
+    val recetaExploradaSeleccionada = _recetaExploradaSeleccionada.asStateFlow()
 
     val listaRecetas = repository.getAllRecetas().stateIn(
         scope = viewModelScope,
@@ -71,6 +76,10 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
                 _explorarState.value = ExplorarUiState.Error("Fallo en la búsqueda. Comprueba tu conexión a Internet")
             }
         }
+    }
+
+    fun seleccionarRecetaExplorada(receta: RecetaExplorada) {
+        _recetaExploradaSeleccionada.value = receta
     }
 
     fun guardarRecetaCompleta(receta: Receta, info: InfoNutricional?, pasos: List<String>, onGuardada: (Long) -> Unit) {

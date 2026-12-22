@@ -41,6 +41,8 @@ fun MyAppTopBar (
                     Rutas.MENU -> "Menú Semanal"
                     Rutas.NUEVA_RECETA -> "Nueva Receta"
                     Rutas.EDITAR_RECETA -> "Editar Receta"
+                    Rutas.EXPLORAR -> "Explorar recetas"
+                    Rutas.DETALLE_EXPLORADA -> "Receta explorada"
                     else -> ""
                 }
             )
@@ -71,6 +73,12 @@ fun MyAppTopBar (
                     }
                 ) {
                     Icon(painter = painterResource(R.drawable.delete_icon), contentDescription = "delete" )
+                }
+            }
+            if(currentRoute == Rutas.DETALLE_EXPLORADA) {
+                //TODO Paso 9: abrir el formulario relleno con la receta seleccionada
+                IconButton( onClick = { } ) {
+                    Icon(painter = painterResource(R.drawable.bookmark_add_icon), contentDescription = "Guardar" )
                 }
             }
         },

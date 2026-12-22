@@ -25,7 +25,7 @@ fun ListaRecetasScreen (
     modifier: Modifier,
     recetas: List<Receta>,
     onRecetaClick: (Long) -> Unit,
-    onNuevaRecetaClick: () -> Unit
+    onAnadirRecetaClick: () -> Unit
 ){
     Column(
         modifier = modifier
@@ -35,7 +35,7 @@ fun ListaRecetasScreen (
             modifier = Modifier.fillMaxWidth(),
             recetas = recetas,
             onRecetaClick = { onRecetaClick(it) },
-            onNuevaRecetaClick = { onNuevaRecetaClick() }
+            onAnadirRecetaClick = { onAnadirRecetaClick() }
         )
     }
 }
@@ -45,7 +45,7 @@ fun RecetasList(
     modifier: Modifier,
     recetas: List<Receta>,
     onRecetaClick: (Long) -> Unit,
-    onNuevaRecetaClick: () -> Unit
+    onAnadirRecetaClick: () -> Unit
 ){
     Column(
 
@@ -64,12 +64,12 @@ fun RecetasList(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer
                     ),
-                    onClick = { onNuevaRecetaClick() }
+                    onClick = { onAnadirRecetaClick() }
                 ) {
                     Text(
                         modifier = Modifier
                             .padding(8.dp),
-                        text = "Nueva Receta",
+                        text = "Añadir receta",
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -115,7 +115,7 @@ fun RecetaListPreview(){
                 )
             ),
             onRecetaClick = { },
-            onNuevaRecetaClick = { }
+            onAnadirRecetaClick = { }
         )
     }
 }
