@@ -47,7 +47,7 @@ fun MenuSemanalScreen (
     menuSemanal: List<MenuDiaUI>,
     onAsignar: (dia: Long, momento: String, recetaId: Long) -> Unit,
     onQuitar: (dia: Long, momento: String) -> Unit,
-    onNuevaReceta: () -> Unit,
+    onAnadirReceta: (dia: Long, momento: String) -> Unit,
 ){
     // Un solo estado: null = selector cerrado; con valor = selector abierto para ese hueco
     var huecoSeleccionado by remember { mutableStateOf<HuecoMenu?>(null) }
@@ -130,9 +130,9 @@ fun MenuSemanalScreen (
                 huecoSeleccionado = null
             },
             onCerrar = { huecoSeleccionado = null },
-            onNuevaReceta = {
+            onAnadirReceta = {
                 huecoSeleccionado = null
-                onNuevaReceta() }
+                onAnadirReceta(hueco.nDia, hueco.momento) }
         )
     }
 
@@ -199,7 +199,7 @@ fun MenuSemanalScreenPreview(){
             ),
             onAsignar = { _,_,_ -> },
             onQuitar = { _,_ -> },
-            onNuevaReceta = { }
+            onAnadirReceta = { _, _ -> }
         )
     }
 }

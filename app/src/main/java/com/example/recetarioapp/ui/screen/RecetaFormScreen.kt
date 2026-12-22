@@ -56,18 +56,19 @@ fun RecetaFormScreen(
         Dificultad.DIFICIL
     )
 
-    //Si la receta no es nula (estamos editando una receta) cargamos las variables con sus datos
+    //Si la receta no es nula (estamos editando o guardando una de la API) cargamos las variables con sus datos
     //si lo es (nueva receta) los inicializamos "vacios"
+    //Lo que la API no trae (tiempo 0, dificultad "") se muestra vacío y se valida: no se inventa
     var nombre by remember {
         mutableStateOf(recetaInicial?.nombre ?: "")
     }
 
     var tiempo by remember {
-        mutableStateOf(recetaInicial?.tiempo?.toString() ?: "")
+        mutableStateOf(recetaInicial?.tiempo?.takeIf { it > 0 }?.toString() ?: "")
     }
 
     var dificultadIndex by remember {
-        mutableIntStateOf(dificultadOptions.indexOf(recetaInicial?.dificultad).coerceAtLeast(0))
+        mutableIntStateOf(dificultadOptions.indexOf(recetaInicial?.dificultad)) // -1 = sin seleccionar
     }
 
     var descripcion by remember  {
@@ -84,6 +85,7 @@ fun RecetaFormScreen(
     //Variables de validación
     var errorNombre by remember { mutableStateOf<String?>(null) }
     var errorTiempo by remember { mutableStateOf<String?>(null) }
+    var errorDificultad by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = modifier
@@ -125,11 +127,22 @@ fun RecetaFormScreen(
                         index = index,
                         count = dificultadOptions.size
                     ),
-                    onClick = { dificultadIndex = index },
+                    onClick = {
+                        dificultadIndex = index
+                        errorDificultad = null
+                    },
                     selected = index == dificultadIndex,
                     label = { Text(label) }
                 )
             }
+        }
+
+        errorDificultad?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error
+            )
         }
 
         OutlinedTextField(
@@ -227,9 +240,10 @@ fun RecetaFormScreen(
 
                     errorNombre = RecetaFormValidator.validarNombre(nombre)
                     errorTiempo = RecetaFormValidator.validarTiempo(tiempo)
+                    errorDificultad = RecetaFormValidator.validarDificultad(dificultadIndex)
                     //Faltan el resto de Validaciones
 
-                    if (errorNombre == null && errorTiempo == null) {
+                    if (errorNombre == null && errorTiempo == null && errorDificultad == null) {
                         onSaveClick(
                             Receta(
                                 id = recetaInicial?.id ?: 0,

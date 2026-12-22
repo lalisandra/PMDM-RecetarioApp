@@ -19,6 +19,12 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+// Hueco del menú desde el que se ha ido a añadir una receta
+private data class HuecoPendiente(
+    val dia: Long,
+    val momento: String
+)
+
 class RecetarioViewModel (application: Application): AndroidViewModel(application) {
 
     private val database = getDatabase(application)
@@ -80,6 +86,34 @@ class RecetarioViewModel (application: Application): AndroidViewModel(applicatio
 
     fun seleccionarRecetaExplorada(receta: RecetaExplorada) {
         _recetaExploradaSeleccionada.value = receta
+    }
+
+    //Si se va a añadir una receta desde el selector del menú, se recuerda el hueco para asignársela al guardarla.
+    //No es estado de pantalla (nadie lo observa), por eso basta una variable privada
+    private var huecoPendiente: HuecoPendiente? = null
+
+    fun prepararHuecoPendiente(dia: Long, momento: String) {
+        huecoPendiente = HuecoPendiente(dia, momento)
+    }
+
+    fun limpiarHuecoPendiente() {
+        huecoPendiente = null
+    }
+
+    //Guarda una receta nueva (a mano o desde la API). Si se llegó desde el selector del menú,
+    //la asigna a ese hueco y lo indica en desdeMenu para que la navegación vuelva al menú
+    fun guardarRecetaNueva(receta: Receta, info: InfoNutricional?, pasos: List<String>, onGuardada: (recetaId: Long, desdeMenu: Boolean) -> Unit) {
+        viewModelScope.launch {
+            val nuevaRecetaId = repository.guardarRecetaCompleta(receta, info, pasos)
+
+            val hueco = huecoPendiente
+            if (hueco != null) {
+                repository.asignarRecetaMenu(hueco.dia, hueco.momento, nuevaRecetaId)
+                huecoPendiente = null
+            }
+
+            onGuardada(nuevaRecetaId, hueco != null)
+        }
     }
 
     fun guardarRecetaCompleta(receta: Receta, info: InfoNutricional?, pasos: List<String>, onGuardada: (Long) -> Unit) {

@@ -43,6 +43,7 @@ fun MyAppTopBar (
                     Rutas.EDITAR_RECETA -> "Editar Receta"
                     Rutas.EXPLORAR -> "Explorar recetas"
                     Rutas.DETALLE_EXPLORADA -> "Receta explorada"
+                    Rutas.GUARDAR_EXPLORADA -> "Guardar receta"
                     else -> ""
                 }
             )
@@ -76,8 +77,7 @@ fun MyAppTopBar (
                 }
             }
             if(currentRoute == Rutas.DETALLE_EXPLORADA) {
-                //TODO Paso 9: abrir el formulario relleno con la receta seleccionada
-                IconButton( onClick = { } ) {
+                IconButton( onClick = { navController.navigate(Rutas.GUARDAR_EXPLORADA) } ) {
                     Icon(painter = painterResource(R.drawable.bookmark_add_icon), contentDescription = "Guardar" )
                 }
             }

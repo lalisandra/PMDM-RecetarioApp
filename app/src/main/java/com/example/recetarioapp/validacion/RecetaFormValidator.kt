@@ -15,6 +15,13 @@ object RecetaFormValidator {
         }
     }
 
+    // -1 = ninguna dificultad seleccionada
+    fun validarDificultad(indice: Int): String? {
+        return if (indice < 0) {
+            "Elige una dificultad"
+        } else { null }
+    }
+
     // Convierte el texto a Double admitiendo coma decimal. Vacío -> null
     fun textoADouble(texto: String): Double? =
         texto.trim().replace(',', '.').toDoubleOrNull()

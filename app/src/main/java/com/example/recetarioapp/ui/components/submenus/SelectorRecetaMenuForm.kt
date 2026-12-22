@@ -42,7 +42,7 @@ fun SelectorRecetaMenuForm(
     recetaActual: Receta?,
     recetas: List<Receta>,
     onElegir: (recetaId: Long) -> Unit,
-    onNuevaReceta: () -> Unit,
+    onAnadirReceta: () -> Unit,
     onQuitar: () -> Unit,
     onCerrar: () -> Unit
 ) {
@@ -138,10 +138,10 @@ fun SelectorRecetaMenuForm(
                 }
                 item {
                     ListItem(
-                        modifier = Modifier.clickable { cerrar { onNuevaReceta()} },
+                        modifier = Modifier.clickable { cerrar { onAnadirReceta()} },
                         headlineContent = {
                             Text(
-                                text = "Nueva Receta",
+                                text = "Añadir receta",
                                 color = MaterialTheme.colorScheme.primary
                             ) },
                         leadingContent = {

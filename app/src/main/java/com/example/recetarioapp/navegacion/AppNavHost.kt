@@ -12,6 +12,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.example.recetarioapp.model.dataClass.toRecetaNueva
 import com.example.recetarioapp.model.entities.MenuDia
 import com.example.recetarioapp.ui.screen.DetalleRecetaExploradaScreen
 import com.example.recetarioapp.ui.screen.DetalleScreen
@@ -34,6 +35,7 @@ object Rutas {
 
     const val EXPLORAR = "explorar"
     const val DETALLE_EXPLORADA = "detalle_explorada"
+    const val GUARDAR_EXPLORADA = "guardar_explorada"
 
     const val NUEVA_RECETA = "nueva_receta"
     const val EDITAR_RECETA = "editar_receta/{recetaId}"
@@ -77,7 +79,10 @@ fun AppNavHost (
                 modifier = Modifier,
                 recetas = listaRecetas,
                 onRecetaClick = { navController.navigate(Rutas.detalleConId(it)) },
-                onAnadirRecetaClick = { navController.navigate(Rutas.EXPLORAR) }
+                onAnadirRecetaClick = {
+                    viewModel.limpiarHuecoPendiente()
+                    navController.navigate(Rutas.EXPLORAR)
+                }
 
             )
         }
@@ -99,8 +104,9 @@ fun AppNavHost (
                 onQuitar = { dia, momento ->
                     viewModel.quitarRecetaMenu(dia, momento)
                 },
-                onNuevaReceta = {
-                    navController.navigate(Rutas.NUEVA_RECETA)
+                onAnadirReceta = { dia, momento ->
+                    viewModel.prepararHuecoPendiente(dia, momento)
+                    navController.navigate(Rutas.EXPLORAR)
                 }
             )
         }
@@ -153,17 +159,63 @@ fun AppNavHost (
             }
         }
 
+        composable(Rutas.GUARDAR_EXPLORADA) {
+            val recetaExplorada by viewModel.recetaExploradaSeleccionada.collectAsStateWithLifecycle()
+
+            val receta = recetaExplorada
+            if (receta != null) {
+                //Tercera entrada del formulario: relleno con lo que trae la API
+                RecetaFormScreen(
+                    modifier = Modifier,
+                    onSaveClick = { recetaNueva, info, pasos ->
+                        viewModel.guardarRecetaNueva(
+                            receta = recetaNueva,
+                            info = info,
+                            pasos = pasos,
+                            onGuardada = { recetaId, desdeMenu ->
+                                if (desdeMenu) {
+                                    //Se vuelve al menú, donde la receta ya está asignada al hueco
+                                    if (!navController.popBackStack(Rutas.MENU, inclusive = false)) {
+                                        navController.navigate(Rutas.MENU)
+                                    }
+                                } else {
+                                    //Se quitan Explorar y lo que haya encima: al volver se llega a donde se pulsó "Añadir receta"
+                                    navController.navigate(Rutas.detalleConId(recetaId)) {
+                                        popUpTo(Rutas.EXPLORAR) { inclusive = true }
+                                    }
+                                }
+                            }
+                        )
+                    },
+                    onCancelarClick = { navController.popBackStack() },
+                    recetaInicial = receta.toRecetaNueva(),
+                    infoInicial = null,
+                    pasosIniciales = receta.pasos
+                )
+            } else {
+                LaunchedEffect(Unit) { navController.popBackStack(Rutas.EXPLORAR, inclusive = false) }
+            }
+        }
+
         composable (Rutas.NUEVA_RECETA){
             RecetaFormScreen(
                 modifier = Modifier,
                 onSaveClick = { receta, info, pasos ->
-                    viewModel.guardarRecetaCompleta(
+                    viewModel.guardarRecetaNueva(
                         receta = receta,
                         info = info,
                         pasos = pasos,
-                        onGuardada = {
-                            navController.navigate(Rutas.detalleConId(it)) {
-                                popUpTo(Rutas.NUEVA_RECETA) { inclusive = true}
+                        onGuardada = { recetaId, desdeMenu ->
+                            if (desdeMenu) {
+                                //Se vuelve al menú, donde la receta ya está asignada al hueco
+                                if (!navController.popBackStack(Rutas.MENU, inclusive = false)) {
+                                    navController.navigate(Rutas.MENU)
+                                }
+                            } else {
+                                //Se quitan Explorar y lo que haya encima: al volver se llega a donde se pulsó "Añadir receta"
+                                navController.navigate(Rutas.detalleConId(recetaId)) {
+                                    popUpTo(Rutas.EXPLORAR) { inclusive = true }
+                                }
                             }
                         }
                     )
